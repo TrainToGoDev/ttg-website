@@ -1,0 +1,129 @@
+.controls {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.controls :is(label, select) {
+  min-width: 0;
+}
+
+.trends {
+  --axis-width: 4.25rem;
+  display: grid;
+  gap: 20px;
+  padding-inline-end: 6px;
+}
+
+.trend {
+  --series-color: var(--gold);
+  min-width: 0;
+}
+
+.milestone {
+  --series-color: #8bd8ec;
+}
+
+.trend h3 {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.graph {
+  display: grid;
+  grid-template-columns: var(--axis-width) minmax(0, 1fr);
+}
+
+.verticalAxis {
+  position: relative;
+}
+
+.verticalAxis span {
+  position: absolute;
+  inset-inline-start: 0;
+  transform: translateY(-50%);
+}
+
+.verticalAxis,
+.dateAxis {
+  color: var(--muted);
+  font-size: .8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.plot {
+  display: block;
+  width: 100%;
+  height: clamp(7rem, 20vw, 10rem);
+  overflow: visible;
+}
+
+.plot > svg {
+  overflow: visible;
+}
+
+.gridLine {
+  stroke: var(--line);
+}
+
+.line {
+  fill: none;
+  stroke: var(--series-color);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+}
+
+.marker {
+  fill: var(--series-color);
+}
+
+.dateAxis {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-start: -10px;
+  margin-inline-start: var(--axis-width);
+}
+
+.singleDate {
+  justify-content: center;
+}
+
+.axisLabel {
+  margin-block-start: -14px;
+  margin-inline-start: var(--axis-width);
+  text-align: center;
+}
+
+.details {
+  border-top: 1px solid var(--line);
+}
+
+.details summary {
+  width: fit-content;
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--gold);
+}
+
+.details summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.details table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: .875rem;
+}
+
+.details :is(th, td) {
+  padding: 8px 4px;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.details th[scope="row"] {
+  color: var(--muted);
+  font-weight: 400;
+}

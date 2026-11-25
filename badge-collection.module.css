@@ -1,0 +1,60 @@
+.category + .category {
+  margin-top: 24px;
+}
+
+.collection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 20px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--panel);
+  text-align: center;
+}
+
+.badge h4 {
+  margin: 12px 0 0;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  line-height: 1.1;
+}
+
+.status {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+[data-earned=true] > .status {
+  color: var(--gold);
+}
+
+.description {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.evaluation {
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+@media (min-width: 761px) {
+  .collection {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

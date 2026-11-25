@@ -1,0 +1,182 @@
+.card {
+  --card-gold: #edcc70;
+  --card-cream: #fff3ce;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 355px;
+  aspect-ratio: 355 / 493;
+  color: var(--card-cream);
+  font-family: Barlow, Arial, sans-serif;
+  filter: drop-shadow(0 20px 25px #0007);
+  container-type: inline-size;
+}
+
+.frame {
+  position: absolute;
+  inset: 3.7% 3.1% 2%;
+  clip-path: polygon(8% 0, 89% 0, 100% 7%, 100% 37%, 97.5% 40%, 97.5% 65%, 100% 68%, 100% 94%, 92% 100%, 8% 100%, 0 94%, 0 68%, 2.5% 65%, 2.5% 40%, 0 37%, 0 7%);
+  background:
+    linear-gradient(136deg, transparent 33%, #fff3bd99 33.2%, transparent 34%, transparent 70%, #fff7ce66 70.3%, transparent 71%),
+    linear-gradient(104deg, #896015, #fff0a2 12%, #9a6c17 18%, #d5ad45 29%, #5f430f 47%, #f9e299 64%, #a47721 82%, #f3d876 91%, #80520e);
+  box-shadow: inset 0 0 0 1px #fff1a6;
+}
+
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 1.25%;
+  clip-path: inherit;
+  background: linear-gradient(140deg, #b58b2c, #483209 22%, #e8c664 47%, #44300c 67%, #f3d77d);
+}
+
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 2.1%;
+  clip-path: inherit;
+  background: #30270f;
+}
+
+.interior {
+  position: absolute;
+  inset: 5.4% 5.6% 4%;
+  overflow: hidden;
+  clip-path: polygon(7% 0, 88% 0, 100% 7%, 100% 95%, 92% 100%, 7% 100%, 0 95%, 0 7%);
+  background:
+    repeating-linear-gradient(0deg, #ebd58504 0, #ebd58504 1px, #110d0504 1px, #110d0504 3px),
+    radial-gradient(ellipse at 70% 23%, #9d86433d, transparent 57%),
+    linear-gradient(115deg, #4d401d, #211c10 62%, #564621);
+}
+
+.courtCircle {
+  position: absolute;
+  top: 19%;
+  left: 16%;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid #ddbd5a24;
+  border-radius: 50%;
+  box-shadow: 0 0 0 18px #ddbd5a05, 0 0 0 19px #ddbd5a0c;
+}
+
+.courtLine {
+  position: absolute;
+  inset: 22% -20% auto;
+  height: 1px;
+  background: #e5c36a1f;
+  transform: rotate(-36deg);
+}
+
+.series {
+  position: absolute;
+  top: 9.8%;
+  right: 9%;
+  margin: 0;
+  color: #f1dca0;
+  font-size: 2.55cqw;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.portraitArea {
+  position: absolute;
+  inset: 16% 7.5% 18%;
+  overflow: hidden;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.silhouette {
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 0 1px #f0d47a) drop-shadow(0 8px 9px #0009);
+}
+
+.photo {
+  object-fit: cover;
+  object-position: 50% 25%;
+  mask-image: linear-gradient(#000 82%, transparent 100%);
+}
+
+.nameplate {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 4%;
+  height: 15%;
+  display: grid;
+  grid-template-columns: 18% minmax(0, 1fr) 18%;
+  align-items: center;
+  padding: 1% 4%;
+  text-align: center;
+  clip-path: polygon(0 0, 100% 0, 100% 76%, 96% 100%, 4% 100%, 0 76%);
+  background: linear-gradient(115deg, #fff1a5, #a97c25 23%, #e9cb73 58%, #735018 84%, #f1d27a);
+}
+
+.nameplate::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px;
+  clip-path: inherit;
+  border-top: 1px solid #cab2697a;
+  background: linear-gradient(100deg, #201a0b, #33280d 55%, #201a0b);
+  box-shadow: inset 0 3px 9px #000b;
+}
+
+.nameDetails {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.firstName,
+.lastName {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.firstName {
+  margin-bottom: 0.5cqw;
+  font-size: 4.8cqw;
+  font-weight: 400;
+}
+
+.lastName {
+  font-size: 8.5cqw;
+  font-weight: 700;
+}
+
+.age {
+  margin: 0.55cqw 0 0;
+  color: var(--card-gold);
+  font: 600 3.35cqw/1.1 Arial, Helvetica, sans-serif;
+}
+
+.logo {
+  position: absolute;
+  top: 7.2%;
+  left: 9%;
+  width: 21%;
+  aspect-ratio: 1.8;
+  background: url("/brand/ttg-icon-logo.png") center 33.333% / 150% no-repeat;
+}
+
+.compact {
+  max-width: 230px;
+}

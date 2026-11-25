@@ -1,0 +1,422 @@
+{
+  "version": 81,
+  "project_id": "appgprj_6aedbce1a43081918fcb636318703bf8",
+  "version_id": "appgprj_6aedbce1a43081918fcb636318703bf8~appgver_c9cf93cfcc08819185778536929eb121",
+  "deployment_id": "appgdep_6afb771e51808191ba1e6fdab59297ac",
+  "commit_sha": "cb55fb733e632c191b6834b83d985effb339830e",
+  "live_url": "https://ttg-training-demo.amw0.chatgpt.site",
+  "tracked_files": 80,
+  "files": [
+    {
+      "path": ".gitignore",
+      "published_sha256": "4cc6742a93745ea64d4f2967098314ae2f6c7febd3812a99ef0750938f723b93",
+      "preserved_byte_for_byte": false
+    },
+    {
+      "path": ".openai/hosting.json",
+      "published_sha256": "40129fc5410bebdd6a1a1af142a734fa7c66c91bb9f25a2749d8e6f42df59c5a",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "README.md",
+      "published_sha256": "1a92d51e5e524f11b123a594c28780f7caf8583e7fae9e39614e2a808fdbd394",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "drizzle/0000_trainer_players.sql",
+      "published_sha256": "5d19ddf51c475e88ed72ab99fe5f2a0595dd0a080479996d93ac6280664f6f17",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "drizzle/0001_trainer_training.sql",
+      "published_sha256": "4b8dc5b355fc6710e0f97201ee37eaef5124926a201bde38cdb31063b70fb93a",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "drizzle/0002_trainer_parent_access.sql",
+      "published_sha256": "2a5a7a4201b735dd2714ce9ee06cbc828cd25522e44d4b4b83abdb9dc316cb91",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "published_sha256": "4b223cc97efee80b496d9daf6c20eef1368e4ac74a8b207f8e58b87085227e53",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "next-env.d.ts",
+      "published_sha256": "1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "next.config.ts",
+      "published_sha256": "ca0c45bd30fa7dafd104d26cda1deda7a7d0b4f5f1b8ef3e440a1cb0f161fd60",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "package-lock.json",
+      "published_sha256": "26b6fa6c4c2b1194a1c491ba1de409f09cef363402fed18c6892e7924e3db666",
+      "preserved_byte_for_byte": false
+    },
+    {
+      "path": "package.json",
+      "published_sha256": "4a1463b99cc8fa5f2a7b847527c888b7afe04e7b12df1058bf46565ea6b94e94",
+      "preserved_byte_for_byte": false
+    },
+    {
+      "path": "public/brand/ttg-dribbling-silhouette.png",
+      "published_sha256": "7a8ae396a0afb9740db803096764fd90dd32143f24b7ad9e2aaee825aabe3c8a",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "public/brand/ttg-icon-logo.png",
+      "published_sha256": "3ce44e75ca84fc14ad59f462b08be0302b3e34f62ea09e56fb6fa13c0bba1844",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "public/robots.txt",
+      "published_sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "scripts/build-hosted.mjs",
+      "published_sha256": "03ff61cab7d694608783bf6ca26bd6e3a1802e0af3c18d52af1f0bf6c5c94569",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/app/family/page.tsx",
+      "published_sha256": "0b2a82db44b2681cd3aaf779e37126d9127a029e720c49833fdf0e90fe2494db",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/app/family/players/[playerId]/page.tsx",
+      "published_sha256": "6ed1dead582eca8cf1e08989f12e01697033eb3fe6142840517ed77ed8a724a0",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/app/family/players/linked/page.tsx",
+      "published_sha256": "65880f61c587895fdba5f6c69db4b40deb1fb20f594436b47e51c80d9b5142b8",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/app/globals.css",
+      "published_sha256": "a59c33813eb5d2b3d52264d5ed21740a44d4612dc20da5d2c70432d3ec046669",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "published_sha256": "af3b39a0c5767b9db1d9764f48fe6e461416330656fd4409da075327339e63dd",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/app/page.module.css",
+      "published_sha256": "50573212aa5df8722bfde93cf0e20ceecaa4f491b1bd1725f00fa66192f76c4e",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/app/page.tsx",
+      "published_sha256": "ecd6967801b8ad1bf1f86658b8f564e48d2f5e72c21a6a412c18ed95f2bbe2c8",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/app/player/[playerId]/page.tsx",
+      "published_sha256": "666650e05473600eed6d13e748c662a2c78c424a6a941c86cb654fdaf8af7baf",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/app/preview/page.tsx",
+      "published_sha256": "7a66aba24aa4070a34e7ea383434670bebbcd0faa5ce80017f3888d642383b96",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/app/trainer/page.tsx",
+      "published_sha256": "933e01ddc8dd9b4942dc6032b61bdcdf5ca9448389ac04d3a986aad64bf786b3",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/app/trainer/players/[playerId]/page.tsx",
+      "published_sha256": "1cef04168b57fb626cd8f9075eaf61c4e024de8b8c23611239929f156be677b5",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/attribute-bars.module.css",
+      "published_sha256": "e2f8ca87a46beaa08fac5a84ce9cc20a7a89bfc1441d6c6c2a0bc89bcea48ddb",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/attribute-bars.tsx",
+      "published_sha256": "8f61a84268804129f2b13ef00bbe896a90ec287a1f81ec0e7eacacf56cd2fd00",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/badge-collection.module.css",
+      "published_sha256": "5333b23d6e19d849922d79e73ee11dee21f316ce35dcbd082c666931432dd844",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/badge-collection.tsx",
+      "published_sha256": "5d66dda46fbf06f4105fe58c0ce4195d73a6102d47bf0de5db640c2b69ba3990",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/category-progress-chart.module.css",
+      "published_sha256": "ead4f72870f055d75695fee68d40e35e20c9fec97e7c768f5c01709f4689f999",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/category-progress-chart.tsx",
+      "published_sha256": "e5186aae3306f62c6cfa0d60867238f85cff8ad179843ef2165c086c80f32ac0",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/completion-reward.tsx",
+      "published_sha256": "1479be68fda06258e282f639d4e1a7363d2e57b6a5aeef56f1f0b273feb87207",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/drill-progress-chart.module.css",
+      "published_sha256": "6ad6add55df021ac5d2bed24675d5bd81bfe9145b8b46838fbb5b5e937f66144",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/drill-progress-chart.tsx",
+      "published_sha256": "597dfe9c70580895bc93db78138c0664938c75107b138bc0eb6151258ee36114",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/drill-progress-data.ts",
+      "published_sha256": "6c41c1f6f2a56d8c6df164a4c030355b4a681e96c742afd03c768263bde72c26",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/hosted-add-player.module.css",
+      "published_sha256": "4810a647abcc5f1061bfcdfd697f7ae2916ef87fda616b5f2a83e039cb201454",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/hosted-add-player.tsx",
+      "published_sha256": "c8a018cd9809ad87a273bf356e5473bbc6ce2597d83e76b249ce482b6cb5de0f",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/hosted-add-session.module.css",
+      "published_sha256": "1d9589768c52b930f9957aaed28b9d95e3070269ae43be71e57feadb2879e364",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/hosted-add-session.tsx",
+      "published_sha256": "b406ef720c830fc30c1dfaed0c466ee5ac747ce499e367b9bdef82a14f906fad",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/hosted-parent-view.tsx",
+      "published_sha256": "06065802598e36eb4dc208d02fabfc1d810920b0f261f9da9d11d7c9934e48d7",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/hosted-player-details.tsx",
+      "published_sha256": "944e0473cb3ac2fa50f1c7338c2658ce5b90ad7bd597c42b868dd46a8c93f1c0",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/hosted-player-training.module.css",
+      "published_sha256": "b4794b16ca65a9f7d260ac806f02725c59aff7b3da7d75f10317d18cfaeddd32",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/hosted-player-training.tsx",
+      "published_sha256": "c8382488c2c87f216679e85c7d359b414323751bd5d67d082ba644a2a60d969e",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/hosted-roster-client.ts",
+      "published_sha256": "9c4aedb952c63b72751bce182ea87fb868d919ed1db8cadadcb5e0374e285dac",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/hosted-trainer-roster.module.css",
+      "published_sha256": "baf9c59cd21f3594d246895dcf6d5799a445e74cf058873e4608bf4d18d47189",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/hosted-trainer-roster.tsx",
+      "published_sha256": "7533954333344806825416e7fbf2c6c52022c14a150b7f689155a87ed093a9dc",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/hosted-training-data.ts",
+      "published_sha256": "30cac49ac0d9bbcbfb045819cdb4fed4ca62c2c8662605aef98f551c2bdc14a7",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/hosted-training-history.tsx",
+      "published_sha256": "708f2e058bdbdbdd7bbc1ee026283f17848e86c9275175f6b62b0df225d4e0ad",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/icon.tsx",
+      "published_sha256": "391bd7d0b35a9b83a3bdb6d253addd157c1e5824be12813e56d433ba6644680f",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/live-portal.module.css",
+      "published_sha256": "86476b2d6334b9a0175d9689c7e2fb8665191f2ea4885d57f6b681c5b9a4295b",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/player-card.module.css",
+      "published_sha256": "543a1ff70429648fe6bd4d84897352b70dc22f6d2469f359b8cc455cf5a518f2",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/player-card.tsx",
+      "published_sha256": "d4ef2dd5bb9d8a4bc74027c6ca5e659a33df733a741a44d0f47499d518d84c28",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/player-dashboard.tsx",
+      "published_sha256": "5c3e40ef9d554794b05705035431bc5a1ee1e843d3652e5cc25ddf81aa34c549",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/portal.module.css",
+      "published_sha256": "358e113f6a6ac7ba31e618d5410593fec50b18503ba6d5ecf09e1f299cfec2b9",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/prepare-portrait.ts",
+      "published_sha256": "ace273175e1610e27ea5e0aadfbb32c88bf18795b522f06ac772d4887d48cef6",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/preview-overview.tsx",
+      "published_sha256": "f5cf6d273e8a52074f542d99e05ee802f115eacbee35b04a45ca37ef636450a0",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/site-shell.module.css",
+      "published_sha256": "3e5fe3de836a437f1632598990152d572daaffc2c4556329b93f65e5d76a4b74",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/site-shell.tsx",
+      "published_sha256": "e2aa5d6bff8d9e639c361a90a254a5f2a9e14fa877b25d162b3214365c43297c",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/skill-badge.module.css",
+      "published_sha256": "9d3bad425e3e3de2bb80abddf4558bfd57998884c4e141e4e6f5ecfcb352f9d3",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/components/skill-badge.tsx",
+      "published_sha256": "401ecf1688809b1c05778d1bf23032b111fe26dc60a6f90531ebcc62f41ff7bf",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/domain/catalog.ts",
+      "published_sha256": "f83aa5066883601bc480d79a5e8922676e832c673bb0068a0e87f9f770dfe141",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/domain/demo.ts",
+      "published_sha256": "71579d2c7858383ded63bd26237081f09cd02ccb08567c26bbdd15884bed9c9b",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/domain/progression.ts",
+      "published_sha256": "bf75d94ae702a10f554c1ad03804c4ba573d6e74cf07a3c073fcdc66f0e8ddb7",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/domain/skill-history.ts",
+      "published_sha256": "4a9bac24b64fb47288188a07bedd7209de5724ebecbe0cdc2dcbbc6567a12eed",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "src/domain/types.ts",
+      "published_sha256": "b2d0d3e013927a4c53f7b538c233bde7f2dbab06d4335460ba744a5d5e5eefbd",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "tests/compact-milestones.test.js",
+      "published_sha256": "647c98cde9f380ec483be3aa96abfe2c27d0922095abc76f5469b5fcbbf36afc",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "tests/drill-progress.test.js",
+      "published_sha256": "f81b86c40f7ee503d7c18306c68a0f3d4fa3d758ad7dffd15b789e1130168619",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "tests/helper.js",
+      "published_sha256": "4f506a2e453cc2e445720e1b53ed4bf7f22d71913a1d8db9fc48e0b345ccb9fc",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "tests/portrait.test.js",
+      "published_sha256": "89c45ee2f3ac3846f1ef6495b23982839ee3c2dc1802162f6e551acecac6a4f8",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "tests/shooting-milestones.test.js",
+      "published_sha256": "3405c899b28ec7606821309de9c357946ce02ea8c9780597d312f29fa2e880d2",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "tests/trainer-api.test.js",
+      "published_sha256": "bf809620a076ecf098e79cdfe840b11d871a626cc15c0dc0522b4a7e1a1e5a39",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "tsconfig.json",
+      "published_sha256": "e429367cf8134dc842b6b7993d02c4b85fdd81936de832edfbb8b69873f75fbc",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "worker/family-api.js",
+      "published_sha256": "720f0642721684e506b719efbddb04aaec2e1c025c8257dbe063d95773c11572",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "worker/index.js",
+      "published_sha256": "c17b14fe10598c7d57323d130c51ac5c87ddcf93bf2136f58d8480a49de0529d",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "worker/milestones.js",
+      "published_sha256": "810fd51c14b5209ab1880f44dff9d5b3f5fa0367386a6edb7bfc166837a38470",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "worker/portrait.js",
+      "published_sha256": "4ba00275e490fbc30154e6be0c339569323e5359dbcdb450565edbc354bd1a8d",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "worker/private-request.js",
+      "published_sha256": "2710d90913f4d03fce12ecbf72d9e83c7b326095aac3f5430f8172eac01ff5be",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "worker/trainer-api.js",
+      "published_sha256": "af35f0762cae7d992ae8bddcb42509e6dd3f180743c0058d2b77314a7e0abc1f",
+      "preserved_byte_for_byte": true
+    },
+    {
+      "path": "worker/training.js",
+      "published_sha256": "358d19759f6d070b08cf47f13129d9927abd64d573ecd804a0f2c6d65ddfdbf7",
+      "preserved_byte_for_byte": true
+    }
+  ],
+  "export_checks": {
+    "clean_offline_install": "passed",
+    "optimized_build": "passed",
+    "tests_passed": 44,
+    "baseline_output_files_compared": 156,
+    "baseline_output_mismatches": 0,
+    "tested_node": "26.8.1",
+    "vercel_target_node": "24.x",
+    "browser_rendering": "not performed",
+    "hosted_vercel_preview": "not performed"
+  }
+}

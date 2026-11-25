@@ -1,0 +1,94 @@
+.fields,
+.section {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.fields {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fields :is(label, input, select, textarea) {
+  min-width: 0;
+}
+
+.section {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.section legend {
+  padding-inline: 6px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+}
+
+.choice {
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+.drills {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.drills li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.drills button {
+  padding-inline: 8px;
+}
+
+.historyRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.sessionSummary {
+  overflow-wrap: anywhere;
+}
+
+.editorHeading {
+  scroll-margin-top: 16px;
+}
+
+.countGroup {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.countGroup legend {
+  padding: 0;
+}
+
+.countFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 108px), 1fr));
+  gap: 8px;
+}

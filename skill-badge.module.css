@@ -1,0 +1,28 @@
+.badge {
+  --badge-ink: #302018;
+  --medal-light: #ffd6b2;
+  --medal-mid: #b46e47;
+  --medal-dark: #783a26;
+  --medal-glyph: #fff8ec;
+  display: block;
+  flex: none;
+  max-width: 100%;
+  height: auto;
+  filter: drop-shadow(0 3px 2px #0008);
+}
+
+.badge[data-tier='shift'] {
+  --medal-light: #edf6ff;
+  --medal-mid: #788fa3;
+  --medal-dark: #4d6075;
+}
+
+.badge[data-tier='elite'] {
+  --medal-light: #ffdf82;
+  --medal-mid: #ad7a2b;
+  --medal-dark: #79521e;
+}
+
+.badge[data-earned='false'] {
+  opacity: .78;
+}

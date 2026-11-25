@@ -1,0 +1,579 @@
+{
+  "verified_at": "2026-11-25T19:26:14.668735+00:00",
+  "live_url": "https://ttg-training-demo.amw0.chatgpt.site",
+  "version": 81,
+  "source_commit": "cb55fb733e632c191b6834b83d985effb339830e",
+  "html_normalization": [
+    "Next.js generated build ID",
+    "Cloudflare injected browser challenge script"
+  ],
+  "pages_checked": 16,
+  "assets_checked": 64,
+  "all_match": true,
+  "checks": [
+    {
+      "path": "/",
+      "match": true,
+      "comparison": "normalized-html",
+      "local_sha256": "446c96c55f1f9f848a0418cbe3b139ced53de16c9700782b69a9a083239e04b8",
+      "live_sha256": "446c96c55f1f9f848a0418cbe3b139ced53de16c9700782b69a9a083239e04b8"
+    },
+    {
+      "path": "/family/",
+      "match": true,
+      "comparison": "normalized-html",
+      "local_sha256": "72411867907319e175ea1a30793e77d0e6ef43b611d7799db3cc7728e303836f",
+      "live_sha256": "72411867907319e175ea1a30793e77d0e6ef43b611d7799db3cc7728e303836f"
+    },
+    {
+      "path": "/preview/",
+      "match": true,
+      "comparison": "normalized-html",
+      "local_sha256": "7f9a3bd53e46fa176a4f8838753fbd30acb405f3cd8712a46f898b20b92739cb",
+      "live_sha256": "7f9a3bd53e46fa176a4f8838753fbd30acb405f3cd8712a46f898b20b92739cb"
+    },
+    {
+      "path": "/trainer/",
+      "match": true,
+      "comparison": "normalized-html",
+      "local_sha256": "637b26a67496124a2dfe8569adf663da36c064dc925dee9de285832bcd7109fd",
+      "live_sha256": "637b26a67496124a2dfe8569adf663da36c064dc925dee9de285832bcd7109fd"
+    },
+    {
+      "path": "/player/demo-jordan/",
+      "match": true,
+      "comparison": "normalized-html",
+      "local_sha256": "cbe72a88404ce14132556cc2a111f91c1f43d1d95e4ff5c0e79fc1bd37f951b4",
+      "live_sha256": "cbe72a88404ce14132556cc2a111f91c1f43d1d95e4ff5c0e79fc1bd37f951b4"
+    },
+    {
+      "path": "/player/demo-alex/",
+      "match": true,
+      "comparison": "normalized-html",
+      "local_sha256": "b072de4a9979731d014afd36abc7d6530a1459f4f7921aebcb60999174b5cc5b",
+      "live_sha256": "b072de4a9979731d014afd36abc7d6530a1459f4f7921aebcb60999174b5cc5b"
+    },
+    {
+      "path": "/player/demo-maya/",
+      "match": true,
+      "comparison": "normalized-html",
+      "local_sha256": "5b7ad1188b91ec8d586eb47a778783ac9703d747a3dcff38f3dccc9304f02d23",
+      "live_sha256": "5b7ad1188b91ec8d586eb47a778783ac9703d747a3dcff38f3dccc9304f02d23"
+    },
+    {
+      "path": "/player/demo-riley/",
+      "match": true,
+      "comparison": "normalized-html",
+      "local_sha256": "4f1f45d11424d3ae44f5cd04e7e1c38f6b7508fc768a454f94d97a1374374742",
+      "live_sha256": "4f1f45d11424d3ae44f5cd04e7e1c38f6b7508fc768a454f94d97a1374374742"
+    },
+    {
+      "path": "/trainer/players/demo-jordan/",
+      "match": true,
+      "comparison": "normalized-html",
+      "local_sha256": "b85fe58c4f518a7342832aa0b53c9635bf965dc4edf9c631fb38231c2494b810",
+      "live_sha256": "b85fe58c4f518a7342832aa0b53c9635bf965dc4edf9c631fb38231c2494b810"
+    },
+    {
+      "path": "/trainer/players/demo-alex/",
+      "match": true,
+      "comparison": "normalized-html",
+      "local_sha256": "c7daad6089a196bb60a2a38694e14d154ec14f89f0c9035252afd1dc8d37c7d3",
+      "live_sha256": "c7daad6089a196bb60a2a38694e14d154ec14f89f0c9035252afd1dc8d37c7d3"
+    },
+    {
+      "path": "/trainer/players/demo-maya/",
+      "match": true,
+      "comparison": "normalized-html",
+      "local_sha256": "907670a2dc9861c5dafc963232d0502a3dd93521e1c5523ea8466f56c715e286",
+      "live_sha256": "907670a2dc9861c5dafc963232d0502a3dd93521e1c5523ea8466f56c715e286"
+    },
+    {
+      "path": "/trainer/players/demo-riley/",
+      "match": true,
+      "comparison": "normalized-html",
+      "local_sha256": "54e8363cec0424818aa0b7c80d507c4a7ed8d03a2096ee103d57e979a5ec8a9b",
+      "live_sha256": "54e8363cec0424818aa0b7c80d507c4a7ed8d03a2096ee103d57e979a5ec8a9b"
+    },
+    {
+      "path": "/family/players/demo-jordan/",
+      "match": true,
+      "comparison": "normalized-html",
+      "local_sha256": "0abb2936ad0fa6c394fe05b32e08f02d1046408288e756b4d641ad92661b9418",
+      "live_sha256": "0abb2936ad0fa6c394fe05b32e08f02d1046408288e756b4d641ad92661b9418"
+    },
+    {
+      "path": "/family/players/demo-alex/",
+      "match": true,
+      "comparison": "normalized-html",
+      "local_sha256": "fba2ca2539bb24d28420db162780e13424e8561fc4579023cd77a75cd9c0b3e2",
+      "live_sha256": "fba2ca2539bb24d28420db162780e13424e8561fc4579023cd77a75cd9c0b3e2"
+    },
+    {
+      "path": "/family/players/demo-maya/",
+      "match": true,
+      "comparison": "normalized-html",
+      "local_sha256": "3749e1ac7605c0a08c09b3523088cd358d1187453a55cbf4437dcf26b8cd504e",
+      "live_sha256": "3749e1ac7605c0a08c09b3523088cd358d1187453a55cbf4437dcf26b8cd504e"
+    },
+    {
+      "path": "/family/players/demo-riley/",
+      "match": true,
+      "comparison": "normalized-html",
+      "local_sha256": "53a09216251986fe9b4257249ea0afa4599e7901a88382fdbd71d2be03c0793d",
+      "live_sha256": "53a09216251986fe9b4257249ea0afa4599e7901a88382fdbd71d2be03c0793d"
+    },
+    {
+      "path": "/assets/_next/static/chunks/310vm2bl3xxpt.js",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "8a943b00599e56b53569f36f4341e3465ae7705c1391562cd6c7e1f290c0c387",
+      "live_sha256": "8a943b00599e56b53569f36f4341e3465ae7705c1391562cd6c7e1f290c0c387"
+    },
+    {
+      "path": "/assets/_next/static/chunks/180ubupizxq7b.js",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "b5229d68ab249425b18cad7532284097fdf8f407032340f1b36d04023f0b5538",
+      "live_sha256": "b5229d68ab249425b18cad7532284097fdf8f407032340f1b36d04023f0b5538"
+    },
+    {
+      "path": "/assets/_next/static/chunks/0c98xzjfks9hq.js",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "b88c90eab0168f0d183a364bc2b7cd65ca72995d1344f3a32224719e2ef6e409",
+      "live_sha256": "b88c90eab0168f0d183a364bc2b7cd65ca72995d1344f3a32224719e2ef6e409"
+    },
+    {
+      "path": "/assets/_next/static/chunks/3qfy96eoyh-ek.js",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "0f13eecc75702fa059f047636cf8814acbb7acaf3702e75d5835ef85a49528b1",
+      "live_sha256": "0f13eecc75702fa059f047636cf8814acbb7acaf3702e75d5835ef85a49528b1"
+    },
+    {
+      "path": "/assets/_next/static/chunks/1wnov70f88xjy.js",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "279a2bc6537b1cdd6b489788ca91ab8582f1a7d1a4c34b94a0cf0b75ee0784b1",
+      "live_sha256": "279a2bc6537b1cdd6b489788ca91ab8582f1a7d1a4c34b94a0cf0b75ee0784b1"
+    },
+    {
+      "path": "/assets/_next/static/chunks/0ymja411gcuz0.css",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "802eddf3d62eb54f8c72dc4dd72d5956ca4c7f0937be8a11bcdd8981243a98bf",
+      "live_sha256": "802eddf3d62eb54f8c72dc4dd72d5956ca4c7f0937be8a11bcdd8981243a98bf"
+    },
+    {
+      "path": "/assets/_next/static/chunks/14rq486js4q3a.js",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "9698b92f5f58860c4bcc0b939eb4bbc40f00994abf5ca87b356ebae83756611d",
+      "live_sha256": "9698b92f5f58860c4bcc0b939eb4bbc40f00994abf5ca87b356ebae83756611d"
+    },
+    {
+      "path": "/assets/_next/static/chunks/23e6jep2anmtk.js",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "68d789fee4dacbed154409fc5566bfec50b7d74cd2bfb39e08870d2019e4bac5",
+      "live_sha256": "68d789fee4dacbed154409fc5566bfec50b7d74cd2bfb39e08870d2019e4bac5"
+    },
+    {
+      "path": "/assets/_next/static/chunks/3jheaqe2ub6px.css",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "2c28846c14e2e02329f85b4fb4057b5e848cb94ba8a8a2556f9f846f2de7fe07",
+      "live_sha256": "2c28846c14e2e02329f85b4fb4057b5e848cb94ba8a8a2556f9f846f2de7fe07"
+    },
+    {
+      "path": "/assets/_next/static/chunks/turbopack-42dl6n5mw__8a.js",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "83b5c375a24f272a012747bebc9950585a1c03b6d357743e9af1228d147ec851",
+      "live_sha256": "83b5c375a24f272a012747bebc9950585a1c03b6d357743e9af1228d147ec851"
+    },
+    {
+      "path": "/assets/_next/static/chunks/1zdi_4b-xje-k.js",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "d230205445e264972aa887a3801c09580777235eb46d24eac2c3f47004852023",
+      "live_sha256": "d230205445e264972aa887a3801c09580777235eb46d24eac2c3f47004852023"
+    },
+    {
+      "path": "/assets/_next/static/chunks/3sm0a9i3h7tg9.js",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "4378176f265cb9a12454ade5bc9ff3a4713ba96f0e102e4546c156a87a33019d",
+      "live_sha256": "4378176f265cb9a12454ade5bc9ff3a4713ba96f0e102e4546c156a87a33019d"
+    },
+    {
+      "path": "/assets/_next/static/chunks/3c39lkilwv-k5.css",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "654895f4daa36400274b8772a95798172b9ce2095640e2a354ed1ae1c4217ce7",
+      "live_sha256": "654895f4daa36400274b8772a95798172b9ce2095640e2a354ed1ae1c4217ce7"
+    },
+    {
+      "path": "/assets/_next/static/chunks/0cz1d0mv5g_q7.js",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683",
+      "live_sha256": "0973c1d64c88adc8e3c950410cb58b288f72118d5965b78049438deb8f2f9683"
+    },
+    {
+      "path": "/assets/_next/static/chunks/3zt_16xndew4w.js",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "74e94ba3d1b4b4ad7b34e1946502a4993ff923f4174b9bef6c28471399b3219d",
+      "live_sha256": "74e94ba3d1b4b4ad7b34e1946502a4993ff923f4174b9bef6c28471399b3219d"
+    },
+    {
+      "path": "/assets/_next/static/chunks/3y6wpym_stgbe.js",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "ee3db3d625747aba127c9be3e98e5a9aaa172626791db55d783f8ac899549360",
+      "live_sha256": "ee3db3d625747aba127c9be3e98e5a9aaa172626791db55d783f8ac899549360"
+    },
+    {
+      "path": "/assets/_next/static/tkSSDseZMt98Cg_k3QIqn/_ssgManifest.js",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "66eb0a5e25d866299abff035986a94ba1ac475e369ec509b65b6fb1788e7ff28",
+      "live_sha256": "66eb0a5e25d866299abff035986a94ba1ac475e369ec509b65b6fb1788e7ff28"
+    },
+    {
+      "path": "/assets/_next/static/tkSSDseZMt98Cg_k3QIqn/_clientMiddlewareManifest.js",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "5483e3295dc35dfe29ea932efc85341c916f10ff78ff5b0e965e003710893a4a",
+      "live_sha256": "5483e3295dc35dfe29ea932efc85341c916f10ff78ff5b0e965e003710893a4a"
+    },
+    {
+      "path": "/assets/_next/static/tkSSDseZMt98Cg_k3QIqn/_buildManifest.js",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "5e5a6325809a7283037627c2480a6cec79405c999eb8408636c04f4df7573003",
+      "live_sha256": "5e5a6325809a7283037627c2480a6cec79405c999eb8408636c04f4df7573003"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-vietnamese-700-normal.30aknk5meqo_4.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "6c554f2decc277ef760244c5ee6b5a85840862966e2ad4d02a1bdcdfefb9afa2",
+      "live_sha256": "6c554f2decc277ef760244c5ee6b5a85840862966e2ad4d02a1bdcdfefb9afa2"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-latin-ext-600-normal.0gw-fbepbmfxp.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "b46b58c780d5fedc6e5d5f64b5f183efc9c489db0d80e9d30dc8c25ad53b0f57",
+      "live_sha256": "b46b58c780d5fedc6e5d5f64b5f183efc9c489db0d80e9d30dc8c25ad53b0f57"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-latin-ext-700-normal.2oo4q8_hl8-jo.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "2d24ce2bcb739a92097f90b2535f45dbdaef1f7d58bf59842fbc926b470f193b",
+      "live_sha256": "2d24ce2bcb739a92097f90b2535f45dbdaef1f7d58bf59842fbc926b470f193b"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-latin-600-normal.3fzrhzm2e5-pj.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "cb76adc8642e8980cd4bdb0e63658aa818696f3289f38400e7154ed3992bbeb6",
+      "live_sha256": "cb76adc8642e8980cd4bdb0e63658aa818696f3289f38400e7154ed3992bbeb6"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-latin-ext-400-normal.31m49fiemkz4b.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "122b24bc2a90b0abe189f5229768bf2e9ba641324fe2459b48850079625934f1",
+      "live_sha256": "122b24bc2a90b0abe189f5229768bf2e9ba641324fe2459b48850079625934f1"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-latin-ext-400-normal.22si0i621lsac.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "ce81f40f48a20af87268b90af5ebca004650a016f92adfa800a7a5ba35912e6e",
+      "live_sha256": "ce81f40f48a20af87268b90af5ebca004650a016f92adfa800a7a5ba35912e6e"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-vietnamese-400-normal.2xb42gyyni94-.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "34fe7234f741a4b21e9d58d0c7479a2cef29c2919a7282663fe812acbd88799b",
+      "live_sha256": "34fe7234f741a4b21e9d58d0c7479a2cef29c2919a7282663fe812acbd88799b"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-latin-ext-800-italic.2vj25da03__jy.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "c389dc08ec5d5f702b2ff9b9513cdd8b61d28b339123a2a393074349e7fbb100",
+      "live_sha256": "c389dc08ec5d5f702b2ff9b9513cdd8b61d28b339123a2a393074349e7fbb100"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-latin-ext-700-normal.1qvxqej4sgmo7.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "9d351bd9222bfab90f943850f8039aa73cdb40e0a6cfe4127308a48bef59d5f5",
+      "live_sha256": "9d351bd9222bfab90f943850f8039aa73cdb40e0a6cfe4127308a48bef59d5f5"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-vietnamese-500-normal.3_-pq67p-ey1z.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "0dc874546a8615a0ecd94859d44d6693114440808ae4193b5af30dc66fd8efea",
+      "live_sha256": "0dc874546a8615a0ecd94859d44d6693114440808ae4193b5af30dc66fd8efea"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-vietnamese-600-normal.43ud19ilw2-pl.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "5598861e729ef9e8e40996cc1a4dddafa72df5981205cc929b900524e8c58890",
+      "live_sha256": "5598861e729ef9e8e40996cc1a4dddafa72df5981205cc929b900524e8c58890"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-vietnamese-700-normal.0p-_zr4uae74e.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "73b48c8588dc2bf62ee6c47f6e5d3074dd4098e1cc3f9082752f0d5776097d66",
+      "live_sha256": "73b48c8588dc2bf62ee6c47f6e5d3074dd4098e1cc3f9082752f0d5776097d66"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-latin-600-normal.0gvkp1c3flf_w.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "02e9d2ca2e9af5d8dbdfd30c4a5aa59632205901e9045140b559a44d361d8a46",
+      "live_sha256": "02e9d2ca2e9af5d8dbdfd30c4a5aa59632205901e9045140b559a44d361d8a46"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-vietnamese-400-normal.1_93s38fqzg86.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "fef1e3c39d06f701c21120978484610a6848dc357d1ec603421927d709016b10",
+      "live_sha256": "fef1e3c39d06f701c21120978484610a6848dc357d1ec603421927d709016b10"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-vietnamese-600-normal.2icz6ahtm-_en.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "d9bb523921d15e2b3fca0b22860af8b6f4a878a54c0bddd7c522588988253943",
+      "live_sha256": "d9bb523921d15e2b3fca0b22860af8b6f4a878a54c0bddd7c522588988253943"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-latin-700-normal.1on3xg---ibgx.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "bd414ee6698edb13ec58b3084b68c1804eeb55acb6b65f628822320dcd1e5431",
+      "live_sha256": "bd414ee6698edb13ec58b3084b68c1804eeb55acb6b65f628822320dcd1e5431"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-vietnamese-700-normal.40mv8cas8f-7r.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "d462165222acc85ecb7b90e4e14ae638d5a29aa34ff13920af31cf64b881312e",
+      "live_sha256": "d462165222acc85ecb7b90e4e14ae638d5a29aa34ff13920af31cf64b881312e"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-latin-ext-700-normal.0kho5djuj7_xi.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "88c786d5fa8700a201615bc7b8ede09d209ec5d08cc3dd0a30ea1c4baff3476f",
+      "live_sha256": "88c786d5fa8700a201615bc7b8ede09d209ec5d08cc3dd0a30ea1c4baff3476f"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-latin-600-normal.289y3avl9x-vx.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66",
+      "live_sha256": "215a93c696f442034a46fbb382958f753fda60e30490683aeea6b235fcbb2b66"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-vietnamese-800-italic.088pkv3wyi7wy.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "62bb43f8f7903947c2407f379f85660a03a6d45450b462f2d62328263e304436",
+      "live_sha256": "62bb43f8f7903947c2407f379f85660a03a6d45450b462f2d62328263e304436"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-vietnamese-600-normal.1jygz385khx39.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "d4b919a122be4a234c7440d29ea57798eeca54fc1e252922d7b85acd4afb56f2",
+      "live_sha256": "d4b919a122be4a234c7440d29ea57798eeca54fc1e252922d7b85acd4afb56f2"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-latin-700-normal.3vb5yshewhzs1.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "2d797dd8b35dcb3413e1af9d7052b3f4f8c341a147cdcb01f4f06af80db53289",
+      "live_sha256": "2d797dd8b35dcb3413e1af9d7052b3f4f8c341a147cdcb01f4f06af80db53289"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-latin-ext-500-normal.1wrr54q_45yqh.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "3facdf66b60778c7e64693013be7799e6686b2488dad65525b4036e211ab03e0",
+      "live_sha256": "3facdf66b60778c7e64693013be7799e6686b2488dad65525b4036e211ab03e0"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-latin-ext-600-normal.40rgster27fo6.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "6f347f2da2fbfc41ed7f2f2501041542928b02cb4ca270930fdc33a8880cf367",
+      "live_sha256": "6f347f2da2fbfc41ed7f2f2501041542928b02cb4ca270930fdc33a8880cf367"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-vietnamese-600-normal.0csyzgbq6oph-.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "9724e83c0ac05907566751589fc0cd48cf1552303a18618ac09e4d5ad4e8c1bf",
+      "live_sha256": "9724e83c0ac05907566751589fc0cd48cf1552303a18618ac09e4d5ad4e8c1bf"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-latin-ext-600-normal.2tf_3wil7nebp.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "b7f099c421968b583734bc631e6706bff8fc23908112a219f5f0e37f59b03b32",
+      "live_sha256": "b7f099c421968b583734bc631e6706bff8fc23908112a219f5f0e37f59b03b32"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-vietnamese-500-normal.2m9bp83hy5_hx.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "ba426fe513fa9e7e053ae6cf15132bb0ee3a076c634d0a02a0d221c66d74ea5e",
+      "live_sha256": "ba426fe513fa9e7e053ae6cf15132bb0ee3a076c634d0a02a0d221c66d74ea5e"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-latin-600-normal.20ymm9zt6h9oi.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "4b52ddd4836b592df0e4832b8286956883cdc651b015126bdd18f184b7f90cc3",
+      "live_sha256": "4b52ddd4836b592df0e4832b8286956883cdc651b015126bdd18f184b7f90cc3"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-latin-800-italic.3f9rhees26q6l.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "124cac4bf3b1339d9ac380a8b712f8ff9dd820d90f309b2ae11023a4730be200",
+      "live_sha256": "124cac4bf3b1339d9ac380a8b712f8ff9dd820d90f309b2ae11023a4730be200"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-latin-ext-800-italic.06b25tg_8ugzj.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "6ed202b9308d589f1c1de0a7d6d2a84f9fee28c6decc4e31557317f05af41f0c",
+      "live_sha256": "6ed202b9308d589f1c1de0a7d6d2a84f9fee28c6decc4e31557317f05af41f0c"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-latin-700-normal.1s_i-tx9c9gyk.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "b21c675715a7badab4a3c49242b777119fc6c3b08848a879526126be5adf4976",
+      "live_sha256": "b21c675715a7badab4a3c49242b777119fc6c3b08848a879526126be5adf4976"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-latin-700-normal.21s4tc4km7afu.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "3787a5a419171630e6890cfa47c4da067474d005cd0ff8dc11ec090fdc3ee2b8",
+      "live_sha256": "3787a5a419171630e6890cfa47c4da067474d005cd0ff8dc11ec090fdc3ee2b8"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-latin-ext-700-normal.2ujo9d6x5hgkq.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "8d78002905fb21f0e72ec892f8d6d435a793991c480eb421901fd15046500470",
+      "live_sha256": "8d78002905fb21f0e72ec892f8d6d435a793991c480eb421901fd15046500470"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-latin-800-italic.0uepkfnorwdvm.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "59b48100622b2dea5b10bbf9e98d02eecf20ea8ae000821877f2d470ec16ee55",
+      "live_sha256": "59b48100622b2dea5b10bbf9e98d02eecf20ea8ae000821877f2d470ec16ee55"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-latin-500-normal.1e42q6h-am56h.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "cd759df8ef9efc98fee14307b4eb5ba27f08b1f8f2f3ad2872432e25c89907a8",
+      "live_sha256": "cd759df8ef9efc98fee14307b4eb5ba27f08b1f8f2f3ad2872432e25c89907a8"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-latin-ext-500-normal.0nd7oyn5tiea-.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "2206088db6ce488cf6b811671ced4d42eb199b32b8bd71abe6b97b6586f83b5d",
+      "live_sha256": "2206088db6ce488cf6b811671ced4d42eb199b32b8bd71abe6b97b6586f83b5d"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-latin-ext-600-normal.0_w6c_5g3mtxc.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "aef7edf54f79a5329fbca9c065b56dcec3852c680d58cf89a9ef2db6940ca4b3",
+      "live_sha256": "aef7edf54f79a5329fbca9c065b56dcec3852c680d58cf89a9ef2db6940ca4b3"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-vietnamese-700-normal.3f_ld5jwq496k.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "48655769b329d1902e1bb76a6af596323ae438ec293bb149289ec7d6da12453f",
+      "live_sha256": "48655769b329d1902e1bb76a6af596323ae438ec293bb149289ec7d6da12453f"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-latin-500-normal.0mgplsqvrpi8w.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "1034267b215d256e3453114832e745d342815a3ff22c629288c6d2e1f9dcfa51",
+      "live_sha256": "1034267b215d256e3453114832e745d342815a3ff22c629288c6d2e1f9dcfa51"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-latin-400-normal.0crhl7392v5q0.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "7376a9d87b48a86bb0ca067d00a994d65bb171c66f126be40ec647ebbe3e0ee7",
+      "live_sha256": "7376a9d87b48a86bb0ca067d00a994d65bb171c66f126be40ec647ebbe3e0ee7"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-latin-400-normal.2g-m-43w4inzo.woff2",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "b0a8ad37ac45f5fb22ced461576db72e44e295107aad7a9c8a7a4bad728fd03b",
+      "live_sha256": "b0a8ad37ac45f5fb22ced461576db72e44e295107aad7a9c8a7a4bad728fd03b"
+    },
+    {
+      "path": "/assets/_next/static/media/barlow-condensed-vietnamese-800-italic.1t7vr4kvxq3ig.woff",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "e823052b479394b2d8e534542942bc45c1df4778b7da46f41536250f1ce82d35",
+      "live_sha256": "e823052b479394b2d8e534542942bc45c1df4778b7da46f41536250f1ce82d35"
+    },
+    {
+      "path": "/robots.txt",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
+      "live_sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+    },
+    {
+      "path": "/brand/ttg-icon-logo.png",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "3ce44e75ca84fc14ad59f462b08be0302b3e34f62ea09e56fb6fa13c0bba1844",
+      "live_sha256": "3ce44e75ca84fc14ad59f462b08be0302b3e34f62ea09e56fb6fa13c0bba1844"
+    },
+    {
+      "path": "/brand/ttg-dribbling-silhouette.png",
+      "match": true,
+      "comparison": "sha256-bytes",
+      "local_sha256": "7a8ae396a0afb9740db803096764fd90dd32143f24b7ad9e2aaee825aabe3c8a",
+      "live_sha256": "7a8ae396a0afb9740db803096764fd90dd32143f24b7ad9e2aaee825aabe3c8a"
+    }
+  ],
+  "limits": [
+    "Anonymous HTTP responses and source were checked. Signed-in private records were not exported.",
+    "Browser rendering and a Vercel-hosted deployment were not tested."
+  ]
+}
