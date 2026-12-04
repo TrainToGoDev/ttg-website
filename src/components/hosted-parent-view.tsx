@@ -2,7 +2,7 @@
 
 import { usePrivatePage } from '@/client/use-private-page';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { demoProfiles } from '@/domain/demo';
 import type { AgeBand, HighestSteps } from '@/domain/types';
 import type { TrainingSession } from './hosted-training-data';
@@ -127,7 +127,7 @@ export function HostedParentPlayer() {
   </SiteShell>;
 }
 
-export function HostedParentRoster({ demoPlayers }: { demoPlayers: ReactNode }) {
+export function HostedParentRoster() {
   usePrivatePage();
   const [players, setPlayers] = useState<Player[] | null>(null);
   const [signedOut, setSignedOut] = useState(false);
@@ -155,7 +155,7 @@ export function HostedParentRoster({ demoPlayers }: { demoPlayers: ReactNode }) 
         {signedOut ? <ParentSignIn title="Sign in to see your players" returnPath={familyPath} />
         : error ? <p role="alert" className={styles.error}>{error} <a className={styles.back} href={familyPath}>Reload players</a></p>
         : !players ? <p role="status">Loading linked players…</p>
-        : players.length === 0 ? null
+        : players.length === 0 ? <section className={styles.panel}><h2>No linked players yet</h2><p className={styles.muted}>Your trainer can link a player using your sign-in email.</p></section>
         : <div className={styles.grid}>{players.map((item) => (
           <article className={styles.tile} key={item.id}>
             <h2 style={{ overflowWrap: 'anywhere' }}>{item.displayName}</h2>
@@ -163,7 +163,6 @@ export function HostedParentRoster({ demoPlayers }: { demoPlayers: ReactNode }) 
               aria-label={`See progress for ${item.displayName}`}>See progress</a>
           </article>
         ))}</div>}
-        {(signedOut || players?.length === 0) && demoPlayers}
       </div>
     </main>
   </SiteShell>;

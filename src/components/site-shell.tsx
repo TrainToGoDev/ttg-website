@@ -5,7 +5,7 @@ export function TTGLogo() {
   return <span className={styles.logo} role="img" aria-label="Official TTG logo" />;
 }
 
-export function SiteShell({ children, portal = false, showFooterPreview = true, hideFooterDivider = false, portalLabel = 'Portal preview', signOutHref }: {
+export function SiteShell({ children, portal = false, showFooterPreview = false, hideFooterDivider = false, portalLabel = 'Player portal', signOutHref }: {
   children: React.ReactNode;
   portal?: boolean;
   showFooterPreview?: boolean;

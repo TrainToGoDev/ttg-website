@@ -87,3 +87,15 @@ test('self-registered trainers can create only their own roster and cannot grant
   }), dependencies(env, registered));
   assert.equal(updateConsent.status, 403);
 });
+
+
+test('production portal never seeds demo players into an empty trainer roster', async () => {
+  const env = makeEnv();
+  const deps = dependencies(env);
+  const seed = await handlePortalRequest(new Request(`${url}demo-roster/`, {
+    method: 'POST', headers: { origin },
+  }), deps);
+  assert.equal(seed.status, 404);
+  const roster = await handlePortalRequest(new Request(url), deps);
+  assert.deepEqual((await roster.json()).players, []);
+});
