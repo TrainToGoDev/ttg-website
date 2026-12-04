@@ -2,7 +2,6 @@ import { handleTrainerApi } from '../../worker/trainer-api.js';
 import { handleFamilyApi } from '../../worker/family-api.js';
 import { json } from '../../worker/private-request.js';
 import { developmentCatalog, retiredShootingDrills, tiers } from '../domain/catalog';
-import { demoProfiles } from '../domain/demo';
 import { requireOrigin } from './firebase-auth-core';
 
 type Identity = { id: string; email: string; trainer?: boolean };
@@ -16,7 +15,6 @@ const catalog = {
   drills: developmentCatalog.challenges,
   retiredDrills: retiredShootingDrills,
   tiers,
-  demoPlayers: demoProfiles.map(({ id, displayName, age, highestSteps }) => ({ id, displayName, age, highestSteps })),
 };
 
 export async function handlePortalRequest(request: Request, dependencies: PortalDependencies): Promise<Response> {
@@ -31,6 +29,8 @@ export async function handlePortalRequest(request: Request, dependencies: Portal
     }
 
     const identity = await dependencies.identify(request);
+    // Production rosters contain only players added by their trainer.
+    if (url.pathname === '/api/trainer/players/demo-roster') return json({ error: { message: 'Page unavailable.' } }, 404);
     const headers = new Headers(request.headers);
     // Only a verified Firebase session can supply the legacy service's internal identity.
     for (const name of [...headers.keys()]) if (name.startsWith('oai-')) headers.delete(name);

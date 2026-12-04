@@ -242,11 +242,10 @@ export function SessionForm({ players = [], fixedPlayer, existing, disabled, onS
   </form>;
 }
 
-export function HostedRosterSessions({ players, disabled, emptyAction, onPreparePlayers, onSaved, onBusyChange, onDraftChange }: {
+export function HostedRosterSessions({ players, disabled, emptyAction, onSaved, onBusyChange, onDraftChange }: {
   players: SavedPlayer[];
   disabled: boolean;
   emptyAction?: ReactNode;
-  onPreparePlayers?: () => Promise<void>;
   onSaved: () => Promise<void>;
   onBusyChange: (busy: boolean) => void;
   onDraftChange: (open: boolean) => void;
@@ -257,7 +256,6 @@ export function HostedRosterSessions({ players, disabled, emptyAction, onPrepare
   const [loadingHistory, setLoadingHistory] = useState(false);
   const [historyError, setHistoryError] = useState('');
   const [editError, setEditError] = useState('');
-  const [addError, setAddError] = useState('');
   const [message, setMessage] = useState<{ mode: 'add' | 'edit'; text: string } | null>(null);
   const historyRequest = useRef<AbortController | null>(null);
   const hasPlayers = players.length > 0;
@@ -307,23 +305,10 @@ export function HostedRosterSessions({ players, disabled, emptyAction, onPrepare
     }
   }
 
-  async function openAdd() {
-    if (disabled || editorActive) return;
+  function openAdd() {
+    if (disabled || editorActive || !hasPlayers) return;
     onDraftChange(true);
     setMessage(null);
-    setAddError('');
-    if (onPreparePlayers) {
-      onBusyChange(true);
-      try {
-        await onPreparePlayers();
-      } catch (failure) {
-        setAddError(failure instanceof Error ? failure.message : 'The demo players could not be opened. Try again.');
-        onDraftChange(false);
-        return;
-      } finally {
-        onBusyChange(false);
-      }
-    }
     setEditor('add');
   }
 
@@ -383,11 +368,10 @@ export function HostedRosterSessions({ players, disabled, emptyAction, onPrepare
     <section className={styles.panel} aria-labelledby="roster-add-session">
       <div className={trainingStyles.heading}>
         <h2 id="roster-add-session">Add session</h2>
-        {(hasPlayers || onPreparePlayers) && editor !== 'add' && <button className={styles.primary} type="button"
+        {hasPlayers && editor !== 'add' && <button className={styles.primary} type="button"
           disabled={disabled || editorActive} onClick={() => void openAdd()}>Add session</button>}
       </div>
       {!hasPlayers && emptyAction}
-      {addError && <p className={styles.error} role="alert">{addError}</p>}
       {message?.mode === 'add' && <p className={styles.status} role="status">{message.text}</p>}
       {editor === 'add' && renderEditor()}
     </section>

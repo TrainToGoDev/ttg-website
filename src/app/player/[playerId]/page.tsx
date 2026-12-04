@@ -1,3 +1,1 @@
-export { default, generateStaticParams } from '@/app/family/players/[playerId]/page';
-
-export const dynamicParams = false;
+export { default } from '@/app/family/players/[playerId]/page';

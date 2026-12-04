@@ -28,3 +28,11 @@ Before handoff, register the owner, verify the email, test a separate trainer an
 ## Publication status
 
 The local branch is `codex/firebase-email-password`. GitHub rejected a dry-run push with HTTP 403: the authenticated account `exstacyagency` has no write access to `traintogodev/ttg-website`. The update is prepared for publication through the `exstacyagency/ttg-website` fork and a pull request to the original repository. An owner must merge that pull request because this account cannot update the original main branch. Production deployment is not verified by this preparation.
+
+## Signup startup and empty-roster correction
+
+The deployed account API failed before running its handler: Vercel's launcher could not find `next/dist/server/node-environment`. The minimal Next server and API traces omitted its bootstrap dependency graph. The build configuration now explicitly traces the Next bootstrap, production route/page runtimes and server SDK roots, including the Firebase Admin SDK's ESM dependencies. `npm run test:deployment` runs the packaged auth handlers in a temporary directory with only traced files; it reproduces the missing-module failure before the correction and verifies an empty-browser sign-out and signed-out session lookup after it.
+
+Live trainer and parent rosters no longer fall back to fictional players. The session action cannot seed demo profiles, the production demo-roster endpoint returns 404, and old demo profile pages return 404. New trainer rosters remain empty until the trainer adds a player. Existing saved records are not deleted.
+
+Validation: 72 tests, TypeScript, the optimized production build, isolated runtime bootstrap and account-handler checks passed on Node.js 24. Local browser checks confirmed signed-out trainer and parent portals show no demo players. Production must receive this correction before retesting account creation; real Firebase sign-in and email delivery remain acceptance checks.

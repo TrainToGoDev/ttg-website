@@ -35,7 +35,7 @@ function nextGoalLabel(goal: HostedPlayer['nextGoal']) {
   return drill ? `${drill.title} · ${formatBenchmark(drill)}` : 'Goal unavailable';
 }
 
-export function HostedTrainerRoster({ demoRoster }: { demoRoster: ReactNode }) {
+export function HostedTrainerRoster() {
   usePrivatePage();
   const [roster, setRoster] = useState<Roster | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -187,7 +187,7 @@ export function HostedTrainerRoster({ demoRoster }: { demoRoster: ReactNode }) {
       ? <div><a className={styles.secondary} href={signOut} target="_top">Switch account</a></div>
       : access === 'error'
       ? <div><a className={styles.secondary} href="/trainer/">Reload roster</a></div>
-      : <p className={styles.muted}>Starting a session saves the four demo profiles above to your private roster.</p>;
+      : <p className={styles.muted}>Add your first player before recording a session.</p>;
 
     content = <div className={styles.details}>
       {players.length ? <section aria-label="Player roster" className={styles.panel}>
@@ -229,13 +229,10 @@ export function HostedTrainerRoster({ demoRoster }: { demoRoster: ReactNode }) {
             </details>
           </article>;
         })}
-      </section> : demoRoster}
+      </section> : access === 'ready' ? <section className={styles.panel}><h2>No players yet</h2><p className={styles.muted}>Add your first player to start your roster.</p></section> : null}
       <HostedRosterSessions players={players} disabled={busy} emptyAction={emptySessionAction} onSaved={refreshGoals}
-        onPreparePlayers={access === 'ready' && !players.length ? async () => {
-          setRoster(await request<Roster>(`${rosterApi}/demo-roster`, { method: 'POST' }));
-        } : undefined}
         onBusyChange={(saving) => setPending(saving ? 'save' : null)} onDraftChange={setSessionDraftOpen} />
-      <AddPlayerPanel access={access} disabled={lockRoster} demo={!players.length} onAdded={playerAdded}
+      <AddPlayerPanel access={access} disabled={lockRoster} demo={false} onAdded={playerAdded}
         onBusyChange={(saving) => setPending(saving ? 'save' : null)} />
     </div>;
   }

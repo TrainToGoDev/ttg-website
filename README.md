@@ -15,3 +15,5 @@ The owner is configured through `TTG_OWNER_EMAIL`; it is not chosen during regis
 Private roster APIs reuse the existing D1 schema and training behavior. Configure server-only Cloudflare values to enable saved rosters and sessions. Missing configuration fails closed. `npm run storage:check` verifies schema and reports only counts. Real player records have not been migrated by this change. R2 photos remain optional and unconfigured.
 
 This implementation is prepared in source. A passing local build does not confirm Google IAM grants, verification/reset email delivery, or a production deployment. See [migration status](MIGRATION.md).
+
+After `npm run build`, run `npm run test:deployment` to verify that the traced server package boots without the full local dependency installation.

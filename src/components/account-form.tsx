@@ -126,7 +126,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
       <button className={styles.primary} disabled={busy}>{busy ? 'Working…' : reset ? 'Send reset link' : register ? 'Create account' : 'Sign in'}</button>
       {!reset && <button type="button" disabled={busy} className={styles.textButton} onClick={() => { setRegister(!register); setError(''); setNotice(''); }}>{register ? 'Already have an account? Sign in' : 'Create an adult account'}</button>}
     </form>}
-    <div className={styles.links}><Link href={reset ? loginPath : `/reset-password/${returnPath ? `?return_to=${encodeURIComponent(returnPath)}` : ''}`}>{reset ? 'Back to sign in' : 'Forgot password?'}</Link><Link href="/preview">Explore fictional previews</Link></div>
+    <div className={styles.links}><Link href={reset ? loginPath : `/reset-password/${returnPath ? `?return_to=${encodeURIComponent(returnPath)}` : ''}`}>{reset ? 'Back to sign in' : 'Forgot password?'}</Link><Link href="/preview">Choose your portal</Link></div>
     {!reset && <p className={styles.muted}>Verify your email before opening the portal. Parent access is linked by your trainer. Trainer registration grants access only to your own roster.</p>}
   </main></SiteShell>;
 }
