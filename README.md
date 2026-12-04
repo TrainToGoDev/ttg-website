@@ -17,3 +17,5 @@ Private roster APIs reuse the existing D1 schema and training behavior. Configur
 This implementation is prepared in source. A passing local build does not confirm Google IAM grants, verification/reset email delivery, or a production deployment. See [migration status](MIGRATION.md).
 
 `npm run build` uses Webpack and then verifies each API package independently, without the full local dependency installation. Run `npm run test:deployment` to repeat those packaging checks after a build. GitHub Actions also runs tests and the production build on Linux with Node.js 24.
+
+The `jwks-rsa`-scoped `jose@5.10.0` override preserves CommonJS compatibility in the deployed Firebase Admin dependency chain. The runtime tests deliberately disable require(ESM) support; retain that coverage when updating dependencies.
