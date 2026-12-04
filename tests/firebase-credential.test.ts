@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import type { ExternalAccountClient } from 'google-auth-library';
+import { IdentityPoolClient, type IdentityPoolClientOptions } from 'google-auth-library';
 import { keylessCredential } from '../src/server/firebase-credential.ts';
 
 const env = {
@@ -10,19 +10,23 @@ const env = {
 
 test('keyless Firebase uses fixed Google endpoints and retrieves a fresh Vercel subject token when Google refreshes', async () => {
   let calls = 0;
-  let config: Record<string, any>;
+  let config: IdentityPoolClientOptions;
   const subjects: string[] = [];
   const credential = keylessCredential(env, {
-    createClient: ((options: Record<string, any>) => {
+    createClient: (options) => {
       config = options;
+      const supplier = options.subject_token_supplier;
+      assert.ok(supplier);
+      const { transporter } = new IdentityPoolClient(options);
+      const context = { audience: options.audience, subjectTokenType: options.subject_token_type, transporter };
       return {
         credentials: { expiry_date: Date.now() + 3600000 },
         getAccessToken: async () => {
-          subjects.push(await options.subject_token_supplier.getSubjectToken());
+          subjects.push(await supplier.getSubjectToken(context));
           return { token: 'google-access-token' };
         },
       };
-    }) as unknown as typeof ExternalAccountClient.fromJSON,
+    },
     getSubjectToken: async (options) => { assert.equal(options?.audience, env.GCP_AUDIENCE); return `subject-${++calls}`; },
   });
   const first = await credential.getAccessToken();
@@ -54,7 +58,7 @@ test('keyless configuration rejects non-Google destinations and malformed identi
 test('keyless credentials reject absent and expired Google tokens', async () => {
   for (const expires of [undefined, Date.now() - 10000, NaN, Infinity]) {
     const credential = keylessCredential(env, {
-      createClient: (() => ({ credentials: { expiry_date: expires }, getAccessToken: async () => ({ token: 'token' }) })) as unknown as typeof ExternalAccountClient.fromJSON,
+      createClient: () => ({ credentials: { expiry_date: expires }, getAccessToken: async () => ({ token: 'token' }) }),
       getSubjectToken: async () => 'subject',
     });
     await assert.rejects(credential.getAccessToken(), { status: 503 });
