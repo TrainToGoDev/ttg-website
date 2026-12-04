@@ -1,11 +1,20 @@
-import { ExternalAccountClient } from 'google-auth-library';
+import { IdentityPoolClient, type IdentityPoolClientOptions } from 'google-auth-library';
 import { getVercelOidcToken } from '@vercel/oidc';
 import type { Credential } from 'firebase-admin/app';
 import { AuthError } from './firebase-auth-core';
 
 export function keylessCredential(
   env: Record<string, string | undefined> = process.env,
-  dependencies = { createClient: ExternalAccountClient.fromJSON, getSubjectToken: getVercelOidcToken },
+  dependencies: {
+    createClient: (options: IdentityPoolClientOptions) => {
+      credentials: IdentityPoolClient['credentials'];
+      getAccessToken: () => Promise<{ token?: string | null }>;
+    };
+    getSubjectToken: typeof getVercelOidcToken;
+  } = {
+    createClient: (options) => new IdentityPoolClient(options),
+    getSubjectToken: getVercelOidcToken,
+  },
 ): Credential {
   const audience = env.GCP_AUDIENCE;
   const email = env.FIREBASE_CLIENT_EMAIL;
@@ -24,7 +33,6 @@ export function keylessCredential(
       getSubjectToken: () => dependencies.getSubjectToken({ audience }),
     },
   });
-  if (!client) throw new AuthError(503, 'Keyless account credentials are not configured.');
   return {
     async getAccessToken() {
       const { token } = await client.getAccessToken();
