@@ -1,5 +1,7 @@
 'use client';
 
+import { usePrivatePage } from '@/client/use-private-page';
+
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { categoryLabels, developmentCatalog, tierLabels } from '@/domain/catalog';
 import { formatBenchmark } from '@/domain/progression';
@@ -23,8 +25,8 @@ type NextGoal =
 type HostedPlayer = SavedPlayer & { nextGoal?: NextGoal };
 type Roster = { players: HostedPlayer[]; canRecordConsent: boolean };
 const returnPath = encodeURIComponent('/trainer/');
-const signIn = `/signin-with-chatgpt?return_to=${returnPath}`;
-const signOut = `/signout-with-chatgpt?return_to=${returnPath}`;
+const signIn = `/login/?return_to=${returnPath}`;
+const signOut = `/logout/?return_to=${returnPath}`;
 
 function nextGoalLabel(goal: HostedPlayer['nextGoal']) {
   if (goal?.kind === 'complete') return 'All goals approved';
@@ -34,6 +36,7 @@ function nextGoalLabel(goal: HostedPlayer['nextGoal']) {
 }
 
 export function HostedTrainerRoster({ demoRoster }: { demoRoster: ReactNode }) {
+  usePrivatePage();
   const [roster, setRoster] = useState<Roster | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [initialTab, setInitialTab] = useState<'Skills' | 'Progress'>('Skills');
@@ -179,9 +182,9 @@ export function HostedTrainerRoster({ demoRoster }: { demoRoster: ReactNode }) {
   else {
     const players = roster?.players ?? [];
     const emptySessionAction = access === 'signed-out'
-      ? <div><a className={styles.primary} href={signIn} target="_top">Sign in with ChatGPT</a></div>
+      ? <div><a className={styles.primary} href={signIn} target="_top">Sign in to TTG</a></div>
       : access === 'denied'
-      ? <div><a className={styles.secondary} href={signOut} target="_top">Switch ChatGPT account</a></div>
+      ? <div><a className={styles.secondary} href={signOut} target="_top">Switch account</a></div>
       : access === 'error'
       ? <div><a className={styles.secondary} href="/trainer/">Reload roster</a></div>
       : <p className={styles.muted}>Starting a session saves the four demo profiles above to your private roster.</p>;
@@ -211,7 +214,7 @@ export function HostedTrainerRoster({ demoRoster }: { demoRoster: ReactNode }) {
                     <label>Parent sign-in email
                       <input name="parentEmail" type="email" autoComplete="off" maxLength={254} defaultValue={item.parentEmail ?? ''} aria-describedby={`parent-access-${item.id}`} disabled={lockRoster} />
                     </label>
-                    <small id={`parent-access-${item.id}`} className={styles.small}>Use the parent’s ChatGPT sign-in email. They can view session history, drill levels, and approvals. Clear the field to remove access.</small>
+                    <small id={`parent-access-${item.id}`} className={styles.small}>Use the parent’s TTG sign-in email. They can view session history, drill levels, and approvals. Clear the field to remove access.</small>
                   </div>
                   {roster?.canRecordConsent && <label className={styles.check}><input type="checkbox" name="mediaConsent" defaultChecked={item.mediaConsent} disabled={lockRoster} />Parent or guardian media consent recorded</label>}
                   <button className={styles.primary} disabled={lockRoster}>Save profile</button>
@@ -245,8 +248,8 @@ export function HostedTrainerRoster({ demoRoster }: { demoRoster: ReactNode }) {
         <div><p className={styles.eyebrow}>TRAINER VIEW</p><h1 ref={profileHeading} tabIndex={player ? -1 : undefined}
           style={{ overflowWrap: 'anywhere' }}>{player?.displayName ?? 'Your players'}</h1></div>
         <div className={styles.links}>
-          {access === 'signed-out' && <a href={signIn} target="_top">Sign in with ChatGPT</a>}
-          {access === 'denied' && <a href={signOut} target="_top">Switch ChatGPT account</a>}
+          {access === 'signed-out' && <a href={signIn} target="_top">Sign in to TTG</a>}
+          {access === 'denied' && <a href={signOut} target="_top">Switch account</a>}
           {access === 'error' && <a href="/trainer/">Reload roster</a>}
         </div>
       </div>

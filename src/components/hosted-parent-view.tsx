@@ -1,5 +1,7 @@
 'use client';
 
+import { usePrivatePage } from '@/client/use-private-page';
+
 import { useEffect, useState, type ReactNode } from 'react';
 import { demoProfiles } from '@/domain/demo';
 import type { AgeBand, HighestSteps } from '@/domain/types';
@@ -23,7 +25,7 @@ type Training = {
 const playersApi = '/api/family/players';
 const familyPath = '/family/';
 const playerPath = (id: string) => `${familyPath}players/${id}/`;
-const signOut = `/signout-with-chatgpt?return_to=${encodeURIComponent(familyPath)}`;
+const signOut = `/logout/?return_to=${encodeURIComponent(familyPath)}`;
 const playerPagePattern = /^\/family\/players\/([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})\/$/;
 class ParentRequestError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -43,11 +45,11 @@ function errorMessage(failure: unknown) {
 }
 
 function ParentSignIn({ title, returnPath }: { title: string; returnPath: string }) {
-  const signIn = `/signin-with-chatgpt?return_to=${encodeURIComponent(returnPath)}`;
+  const signIn = `/login/?return_to=${encodeURIComponent(returnPath)}`;
   return <section className={styles.panel}>
     <h2>{title}</h2>
-    <p className={styles.muted}>Use the ChatGPT account your trainer linked to your player.</p>
-    <div><a className={styles.primary} href={signIn} target="_top">Sign in with ChatGPT</a></div>
+    <p className={styles.muted}>Use the email address your trainer linked to your player.</p>
+    <div><a className={styles.primary} href={signIn} target="_top">Sign in to TTG</a></div>
   </section>;
 }
 
@@ -57,6 +59,7 @@ function playerErrorMessage(failure: unknown) {
 }
 
 export function HostedParentPlayer() {
+  usePrivatePage();
   const [training, setTraining] = useState<Training | null>(null);
   const [signedOutPath, setSignedOutPath] = useState('');
   const [error, setError] = useState('');
@@ -125,6 +128,7 @@ export function HostedParentPlayer() {
 }
 
 export function HostedParentRoster({ demoPlayers }: { demoPlayers: ReactNode }) {
+  usePrivatePage();
   const [players, setPlayers] = useState<Player[] | null>(null);
   const [signedOut, setSignedOut] = useState(false);
   const [error, setError] = useState('');

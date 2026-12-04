@@ -4,6 +4,8 @@ out/
 dist/
 .sites-runtime/
 .env*
+!.env.example
+.local/
 *.tsbuildinfo
 .DS_Store
 

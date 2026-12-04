@@ -19,6 +19,7 @@ export function SiteShell({ children, portal = false, showFooterPreview = true, 
       <Link href="/" aria-label="TTG home"><TTGLogo /></Link>
       <nav aria-label="Main navigation" className={styles.nav}>
         <Link className={styles.portalLink} href="/preview">{portalLabel} <span aria-hidden="true">↗</span></Link>
+        {!signOutHref && <Link className={styles.portalLink} href="/login/">Sign in</Link>}
         {signOutHref && <a className={styles.signOut} href={signOutHref} target="_top">Sign out</a>}
       </nav>
     </div></header>

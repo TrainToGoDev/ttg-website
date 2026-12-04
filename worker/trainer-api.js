@@ -62,7 +62,7 @@ function parentEmail(value) {
   if (value === null) return null;
   const email = typeof value === 'string' ? value.trim().toLowerCase() : '';
   if (email.length > 254 || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) {
-    throw new RequestError(400, 'Enter the parent’s ChatGPT sign-in email or leave it blank.');
+    throw new RequestError(400, 'Enter the parent’s TTG sign-in email or leave it blank.');
   }
   return email;
 }
