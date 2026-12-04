@@ -1,52 +1,30 @@
-# Login and storage migration
+# TTG account migration status
 
-This source export preserves the version 81 interface and public/demo behavior. It does not transfer the live Site's private database, uploaded portraits, runtime credentials, or user sessions.
+Prepared December 4, 2026, from GitHub main commit `ec0fcd6bd42235a26c185bac30e8b2ba8bc5de65`. Production was observed at `https://www.wetraintogo.com/` with the version 81 homepage and old ChatGPT sign-in links. These account changes are separate from that already-published export.
 
-## Feature status
+## Prepared in this branch
 
-| Feature | Status in this Vercel export | Migration work |
-| --- | --- | --- |
-| Homepage, practice categories, badge content, contact section | Included | Verify Vercel preview and domain |
-| Public trainer/family demo profiles and progression displays | Included | Verify browser interactions on Vercel |
-| ChatGPT sign-in, account switching, sign-out | Pending | Implement a Vercel-compatible identity provider and verified server sessions |
-| Saved trainer roster, parent links, saved player profiles | Pending | Connect private database access and map identities |
-| Session results, group sessions, corrections, history and approvals | Pending | Migrate records and preserve transactional/idempotent behavior |
-| Player photo upload, consent and private portrait access | Pending | Connect private object storage and migrate referenced objects |
+- Native Next.js Node routes replace the static Worker adapter. The homepage source, existing CSS, drill catalog and demo data remain unchanged. A sign-in link is added to the existing header.
+- Email/password registration, sign-in, verification, reset and logout use Firebase. Verified, recent sign-ins exchange their ID token for a five-day HttpOnly, SameSite=Lax cookie, Secure in production.
+- Server checks reject revoked/unverified identities and discard caller-supplied ChatGPT identity headers. Session and portal writes require the configured origin. Logout revokes the account's other Firebase sessions too. Restored private browser-history views reload before showing saved data.
+- As requested, any verified adult can register as a trainer and immediately manage their own roster. The server assigns only the requesting account's `ttgTrainer` claim. Registration cannot assign another user's ID, owner access or media-consent authority. The owner email remains a server setting.
+- Keyless credentials use the official Vercel OIDC and Google auth libraries. Google destinations and service-account identifiers are validated. The Vercel token is read when Google credentials refresh, rather than captured from the first request.
+- Server-only D1 REST and optional private R2 adapters preserve existing roster, session, correction and linked-parent services. No records are copied or reassigned by these changes.
 
-## Authentication
+## Configuration and live checks still required
 
-Version 81 relies on identity verified by ChatGPT Sites and injected through `oai-authenticated-user-id` and `oai-authenticated-user-email`. Its interface links to `/signin-with-chatgpt` and `/signout-with-chatgpt`. Those routes and verified headers belong to the original hosting platform.
+The existing Firebase web app is `train-to-go`. The provided service account and identity pool are in `apt-impact-515818-d3`, pool-host project number `1077518566095`. The Firebase app settings must continue to match `train-to-go`.
 
-The Vercel adapter intentionally forwards no incoming identity headers. The original trainer and family APIs therefore return 401. The two sign-in/sign-out routes return 503 with an explicit migration message. These responses prevent client-supplied headers from granting access to private player records. The frontend can continue displaying its original signed-out demo state.
+Confirm Email/Password is enabled, add the receiving domains, verify Google trust and IAM grants, and set Vercel production variables in [Firebase setup](FIREBASE_SETUP.md). Never commit actual environment files or a private database token. This branch contains no private environment file or credentials.
 
-A replacement must verify sessions on the server and supply the authenticated identity only after validation. Configure trainer/owner role allowlists. Map original trainer ownership IDs to the replacement provider's user IDs. Parent access must continue to require the verified email matching `parent_email`. Preserve origin checks for writes, read-only parent access, trainer isolation, session expiry, account switching and logout.
+The client-owned D1 connection and schema were verified read-only during preparation: zero player profiles and zero training records. Existing ChatGPT Site records remain separate. Moving them requires explicit selection and mapping old trainer IDs to receiving Firebase user IDs. Parent access continues to use linked verified email. Photo storage is not configured.
 
-The later local Firebase migration is outside this exact version 81 export. No Firebase configuration or credentials are included, and no external login provider was configured by this task.
+On Node.js 24.23.0, a clean dependency install, all 71 tests, TypeScript and the production build passed. The production dependency audit reported zero vulnerabilities. The account form and trainer selection were also checked in a browser without creating a real account.
 
-## Database records
+Automated tests cover sessions, signup role restrictions, trainer/parent isolation, origins, malformed inputs, keyless refresh behavior and existing database/training services. Local checks do not establish that production federation, real email delivery or live browser account flows work. No real account was created and no verification/reset email was sent during these checks.
 
-The original Cloudflare D1 binding is `DB`. The schema migrations are included in `drizzle/`.
+Before handoff, register the owner, verify the email, test a separate trainer and linked parent, save/reload a player and session, verify unrelated trainers cannot read them, and test recovery. Keep the original Site and its data until acceptance is complete.
 
-- `trainer_players` holds trainer ownership, player details, age band, linked parent email, consent and revision state, private photo key, and idempotency information.
-- `trainer_training` holds training state, revisions, sessions, counts, milestone history, notes, corrections, approvals and idempotency information.
-- The schema also defines the `trainer_training_sessions` and `trainer_players_parent` indexes.
+## Publication status
 
-Provision a database and server-side adapter compatible with the included services, or migrate the services to another database. Export the current D1 records separately with authorized database tools. Preserve IDs and history, map ownership explicitly, and verify linked-parent permissions before exposing migrated records. Preserve atomic group-session updates, correction replay, revision checks and idempotent writes.
-
-Source fixtures contain fictional demo players. They do not represent a backup of the saved production roster. This package includes no live database dump.
-
-## Private photos
-
-The original Cloudflare R2 binding is `BUCKET`. Portraits use private object keys under `trainer-portraits/<player UUID>/<object UUID>.webp`.
-
-Create private object storage or an authenticated R2 adapter, transfer existing referenced objects, and retain authorized API access. Preserve media-consent checks, size/type validation, metadata stripping, and deletion of superseded or withdrawn portraits. Never publish the photo bucket as public static assets.
-
-This package includes public brand artwork and the demo silhouette. It includes no private uploaded portraits, storage credentials or runtime secrets.
-
-## Before real-player production use
-
-1. Configure and test the replacement identity provider, verified server sessions and role mappings.
-2. Connect and migrate private database records and any referenced portraits with explicit ownership mapping.
-3. Replace the adapter's unavailable login behavior and connect the authenticated services. Retain rejection of forged client headers.
-4. Check Node.js 24 and a Vercel preview for trainer/parent isolation, login/logout, linked parents, edits, approvals, group sessions, correction history, concurrent writes and photo consent.
-5. Confirm backups and recovery before switching the domain to Vercel.
+The local branch is `codex/firebase-email-password`. GitHub rejected a dry-run push with HTTP 403: the authenticated account `exstacyagency` has no write access to `traintogodev/ttg-website`. The update is prepared for publication through the `exstacyagency/ttg-website` fork and a pull request to the original repository. An owner must merge that pull request because this account cannot update the original main branch. Production deployment is not verified by this preparation.

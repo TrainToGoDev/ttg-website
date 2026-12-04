@@ -14,6 +14,6 @@ export function json(data, status = 200) {
 export function authenticatedUser(request) {
   const id = request.headers.get('oai-authenticated-user-id')?.trim();
   const email = request.headers.get('oai-authenticated-user-email')?.trim().toLowerCase();
-  if (!id || !email) throw new RequestError(401, 'Sign in with ChatGPT to continue.');
+  if (!id || !email) throw new RequestError(401, 'Sign in to TTG to continue.');
   return { id, email };
 }

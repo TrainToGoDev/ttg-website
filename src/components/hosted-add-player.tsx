@@ -86,11 +86,11 @@ export function AddPlayerPanel({ access, demo, disabled, onAdded, onBusyChange }
     <AddPlayerHeading demo={demo} />
     {access === 'signed-out' && <div className={styles.details}>
       <p className={styles.muted}>Sign in with your trainer account to add a player to your saved roster.</p>
-      <div><a className={styles.primary} href={`/signin-with-chatgpt?return_to=${addPlayerReturn}`} target="_top">Sign in with ChatGPT</a></div>
+      <div><a className={styles.primary} href={`/login/?return_to=${addPlayerReturn}`} target="_top">Sign in to TTG</a></div>
     </div>}
     {access === 'denied' && <div className={styles.details}>
       <p className={styles.muted}>Trainer access is required to add players.</p>
-      <div><a className={styles.secondary} href={`/signout-with-chatgpt?return_to=${addPlayerReturn}`} target="_top">Switch ChatGPT account</a></div>
+      <div><a className={styles.secondary} href={`/logout/?return_to=${addPlayerReturn}`} target="_top">Switch account</a></div>
     </div>}
     {access === 'error' && <div className={styles.details}>
       <p role="alert" className={styles.error}>Trainer access could not be checked.</p>
