@@ -44,3 +44,11 @@ A later production request exposed another omitted framework file, `next/dist/sh
 Production now builds with Next.js's supported `--webpack` option. The isolated check uses only each route's own trace and covers the session, trainer enrollment, trainer roster and family roster APIs. It checks JSON 401 responses, empty-browser sign-out and cross-origin rejection without cloud credentials. The check runs as part of `npm run build`, so a missing dependency fails deployment before a broken API is published. GitHub Actions runs the same test/build commands on Linux with Node.js 24.
 
 HTTP smoke tests also exposed that Next's request adapter supplies an empty stream for a bodyless POST. Trainer enrollment now accepts a zero-byte stream while rejecting any nonempty body. A regression test covers the empty stream, and the package check uses the same request form.
+
+## Firebase CommonJS dependency compatibility
+
+The Vercel loader rejected `jwks-rsa@4.1.0` loading ESM-only `jose@6` through `require()`. Default Node.js 24 supports that interop, so the earlier checks did not reproduce the deployed restriction. Running the same package checks with `--no-experimental-require-module` reproduces the exact `ERR_REQUIRE_ESM` failure.
+
+An npm override scoped to `jwks-rsa` now pins `jose` to dual CommonJS/ESM version `5.10.0`; Firebase Admin remains at `14.5.0`. This follows the compatibility workaround discussed in the [Firebase issue](https://github.com/firebase/firebase-admin-node/issues/3181) and [JWKS issue](https://github.com/auth0/node-jwks-rsa/issues/507). Do not remove the pin until a replacement passes the restricted-loader checks.
+
+The deployment checks now run all four isolated API packages with require(ESM) disabled. A regression test also loads Firebase Admin in that mode and exercises RSA and EC JWK conversion, valid signatures, invalid signatures, expiration and unknown key rejection using locally generated keys without network or cloud credentials. No real account or email is created by these tests.

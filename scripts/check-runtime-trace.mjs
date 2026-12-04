@@ -62,7 +62,8 @@ for (const { entry, url, method } of routes) {
         console.log(${JSON.stringify(entry + ': isolated bootstrap and account access checks passed.')});
       })().catch((error) => { console.error(error); process.exitCode = 1; });
     `;
-    const result = spawnSync(process.execPath, ['-e', test], {
+    // Vercel can disable require(ESM), even on Node.js 24.
+    const result = spawnSync(process.execPath, ['--no-experimental-require-module', '-e', test], {
       cwd: destination, encoding: 'utf8',
       // These checks use no real Firebase, database or cloud credentials.
       env: { NODE_PATH: '', NODE_ENV: 'production', APP_ORIGIN: origin },
