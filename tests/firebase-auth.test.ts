@@ -163,3 +163,17 @@ test('trainer registration rejects unverified, unsigned, cross-origin and role-b
   candidate.token.email_verified = false;
   await assert.rejects(enrollTrainer(request('DELETE'), candidate.provider, env), { status: 403 });
 });
+
+
+test('trainer enrollment accepts an empty HTTP request stream without accepting account fields', async () => {
+  const candidate = fakeAuth({
+    getUser: async () => ({ customClaims: { ttgTrainer: true } }) as never,
+  });
+  const empty = new Request(`${env.APP_ORIGIN}/api/auth/trainer/`, {
+    method: 'POST', body: '', headers: { origin: env.APP_ORIGIN, cookie: 'ttg_session=signed-cookie' },
+  });
+  assert.ok(empty.body, 'HTTP adapters can supply a stream even for an empty request');
+  const response = await enrollTrainer(empty, candidate.provider, env);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { trainer: true });
+});

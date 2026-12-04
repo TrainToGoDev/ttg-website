@@ -4,54 +4,73 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-// Reproduce Vercel's minimal server + route packaging outside the checkout,
-// where Node cannot silently find omitted dependencies in the full install.
+// Vercel must be able to deploy each route independently. Do not merge in the
+// shared minimal-server trace: it can hide omissions in the actual function.
 const root = process.cwd();
-const route = '.next/server/app/api/auth/session/route.js';
-const destination = await mkdtemp(path.join(tmpdir(), 'ttg-runtime-'));
-try {
-  const files = new Set([route, '.next/package.json']);
-  for (const trace of ['.next/next-minimal-server.js.nft.json', `${route}.nft.json`]) {
-    const { files: traced } = JSON.parse(await readFile(trace, 'utf8'));
-    for (const file of traced) files.add(path.normalize(path.join(path.dirname(trace), file)));
+const origin = 'https://ttg-runtime.test';
+const routes = [
+  { entry: 'auth/session', url: '/api/auth/session/', method: 'GET' },
+  { entry: 'auth/trainer', url: '/api/auth/trainer/', method: 'POST' },
+  { entry: 'trainer/[...path]', url: '/api/trainer/players/', method: 'GET' },
+  { entry: 'family/[...path]', url: '/api/family/players/', method: 'GET' },
+];
+
+for (const { entry, url, method } of routes) {
+  const route = `.next/server/app/api/${entry}/route.js`;
+  const destination = await mkdtemp(path.join(tmpdir(), 'ttg-runtime-'));
+  try {
+    const files = new Set([route, '.next/package.json']);
+    const { files: traced } = JSON.parse(await readFile(`${route}.nft.json`, 'utf8'));
+    for (const file of traced) files.add(path.normalize(path.join(path.dirname(route), file)));
+    for (const file of files) {
+      assert.ok(!file.startsWith('..') && !path.isAbsolute(file), 'Trace must stay in the project');
+      assert.ok(!file.split(path.sep).some((part) => part.startsWith('.env')), 'No environment files in server package');
+      const source = path.join(root, file);
+      const target = path.join(destination, file);
+      await mkdir(path.dirname(target), { recursive: true });
+      if ((await lstat(source)).isSymbolicLink()) {
+        const link = await readlink(source);
+        const resolved = path.resolve(path.dirname(target), link);
+        assert.ok(!path.isAbsolute(link) && resolved.startsWith(destination + path.sep), 'Links must stay inside the isolated package');
+        await symlink(link, target);
+      } else await copyFile(source, target);
+    }
+    const test = `
+      require('next/dist/server/node-environment');
+      require('next/dist/server/require-hook');
+      require('next/dist/server/node-polyfill-crypto');
+      const assert = require('node:assert/strict');
+      const routeModule = require(${JSON.stringify('./' + route)}).routeModule;
+      const origin = ${JSON.stringify(origin)};
+      (async () => {
+        await routeModule.ensureUserland();
+        const handlers = routeModule.userland;
+        const response = await handlers[${JSON.stringify(method)}](new Request(origin + ${JSON.stringify(url)}, {
+          method: ${JSON.stringify(method)}, headers: { origin },
+          ...(${JSON.stringify(method)} === 'POST' ? { body: '' } : {}),
+        }));
+        assert.equal(response.status, 401);
+        assert.match(response.headers.get('content-type'), /application\\/json/);
+        assert.ok((await response.json()).error.message);
+        if (${JSON.stringify(entry)} === 'auth/session') {
+          const signedOut = await handlers.DELETE(new Request(origin + '/api/auth/session/', { method: 'DELETE', headers: { origin } }));
+          assert.equal(signedOut.status, 200);
+          assert.deepEqual(await signedOut.json(), { signedOut: true });
+          const foreign = await handlers.DELETE(new Request(origin + '/api/auth/session/', { method: 'DELETE', headers: { origin: 'https://foreign.test' } }));
+          assert.equal(foreign.status, 403);
+        }
+        console.log(${JSON.stringify(entry + ': isolated bootstrap and account access checks passed.')});
+      })().catch((error) => { console.error(error); process.exitCode = 1; });
+    `;
+    const result = spawnSync(process.execPath, ['-e', test], {
+      cwd: destination, encoding: 'utf8',
+      // These checks use no real Firebase, database or cloud credentials.
+      env: { NODE_PATH: '', NODE_ENV: 'production', APP_ORIGIN: origin },
+    });
+    if (result.stdout) process.stdout.write(result.stdout);
+    if (result.stderr) process.stderr.write(result.stderr);
+    assert.equal(result.status, 0, `${entry}: packaged route must boot without the full installation`);
+  } finally {
+    await rm(destination, { recursive: true, force: true });
   }
-  for (const file of files) {
-    assert.ok(!file.startsWith('..') && !path.isAbsolute(file), 'Trace must stay in the project');
-    assert.ok(!file.split(path.sep).some((part) => part.startsWith('.env')), 'No environment files in server package');
-    const source = path.join(root, file);
-    const target = path.join(destination, file);
-    await mkdir(path.dirname(target), { recursive: true });
-    if ((await lstat(source)).isSymbolicLink()) {
-      const link = await readlink(source);
-      assert.ok(!path.isAbsolute(link), 'No absolute links back to the full install');
-      await symlink(link, target);
-    } else await copyFile(source, target);
-  }
-  const test = `
-    require('next/dist/server/node-environment');
-    require('next/dist/server/require-hook');
-    require('next/dist/server/node-polyfill-crypto');
-    const assert = require('node:assert/strict');
-    const routeModule = require('./${route}').routeModule;
-    const origin = 'https://ttg-runtime.test';
-    (async () => {
-      await routeModule.ensureUserland();
-      const handlers = routeModule.userland;
-      const signedOut = await handlers.DELETE(new Request(origin + '/api/auth/session/', { method: 'DELETE', headers: { origin } }));
-      assert.equal(signedOut.status, 200);
-      assert.deepEqual(await signedOut.json(), { signedOut: true });
-      const privateSession = await handlers.GET(new Request(origin + '/api/auth/session/'));
-      assert.equal(privateSession.status, 401);
-      console.log('Isolated server bootstrap and account session routes passed.');
-    })().catch((error) => { console.error(error); process.exitCode = 1; });
-  `;
-  const result = spawnSync(process.execPath, ['-e', test], {
-    cwd: destination, encoding: 'utf8',
-    env: { ...process.env, NODE_PATH: '', NODE_ENV: 'production', APP_ORIGIN: 'https://ttg-runtime.test' },
-  });
-  if (result.stdout) process.stdout.write(result.stdout);
-  if (result.stderr) process.stderr.write(result.stderr);
-  assert.equal(result.status, 0, 'The packaged server must boot without the full node_modules installation');
-} finally {
-  await rm(destination, { recursive: true, force: true });
 }

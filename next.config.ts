@@ -31,8 +31,6 @@ export default async function configureNext(): Promise<NextConfig> {
   };
   const { fileList } = await nodeFileTrace([
     'node_modules/next/dist/build/adapter/setup-node-env.external.js',
-    'node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js',
-    'node_modules/next/dist/compiled/next-server/app-page-turbo.runtime.prod.js',
     require.resolve('firebase-admin/app'),
     require.resolve('firebase-admin/auth'),
     require.resolve('google-auth-library'),

@@ -36,3 +36,11 @@ The deployed account API failed before running its handler: Vercel's launcher co
 Live trainer and parent rosters no longer fall back to fictional players. The session action cannot seed demo profiles, the production demo-roster endpoint returns 404, and old demo profile pages return 404. New trainer rosters remain empty until the trainer adds a player. Existing saved records are not deleted.
 
 Validation: 72 tests, TypeScript, the optimized production build, isolated runtime bootstrap and account-handler checks passed on Node.js 24. Local browser checks confirmed signed-out trainer and parent portals show no demo players. Production must receive this correction before retesting account creation; real Firebase sign-in and email delivery remain acceptance checks.
+
+## Independent API packaging correction
+
+A later production request exposed another omitted framework file, `next/dist/shared/lib/no-fallback-error.external.js`. The earlier packaging check merged the global minimal-server trace into the route, masking an omission in the independently deployed API function. Removing that extra trace reproduces the exact production failure.
+
+Production now builds with Next.js's supported `--webpack` option. The isolated check uses only each route's own trace and covers the session, trainer enrollment, trainer roster and family roster APIs. It checks JSON 401 responses, empty-browser sign-out and cross-origin rejection without cloud credentials. The check runs as part of `npm run build`, so a missing dependency fails deployment before a broken API is published. GitHub Actions runs the same test/build commands on Linux with Node.js 24.
+
+HTTP smoke tests also exposed that Next's request adapter supplies an empty stream for a bodyless POST. Trainer enrollment now accepts a zero-byte stream while rejecting any nonempty body. A regression test covers the empty stream, and the package check uses the same request form.
