@@ -47,6 +47,7 @@ for (const { entry, url, method } of routes) {
         const handlers = routeModule.userland;
         const response = await handlers[${JSON.stringify(method)}](new Request(origin + ${JSON.stringify(url)}, {
           method: ${JSON.stringify(method)}, headers: { origin },
+          ...(${JSON.stringify(method)} === 'POST' ? { body: '' } : {}),
         }));
         assert.equal(response.status, 401);
         assert.match(response.headers.get('content-type'), /application\\/json/);

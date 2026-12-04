@@ -117,7 +117,21 @@ export function authErrorResponse(error: unknown): Response {
 
 export async function enrollTrainer(request: Request, authProvider: AuthProvider, env: Environment = process.env) {
   requireOrigin(request, env);
-  if (request.body) throw new AuthError(400, 'No account fields are accepted.');
+  // HTTP adapters can provide a stream for a POST with zero bytes.
+  // Permit the empty request while rejecting any caller-supplied fields.
+  const reader = request.body?.getReader();
+  if (reader) {
+    try {
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        if (value.byteLength) {
+          void reader.cancel().catch(() => {});
+          throw new AuthError(400, 'No account fields are accepted.');
+        }
+      }
+    } finally { reader.releaseLock(); }
+  }
   const identity = await requireSessionIdentity(request, authProvider);
   const auth = authProvider();
   const user = await auth.getUser(identity.id);
