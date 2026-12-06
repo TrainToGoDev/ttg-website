@@ -64,3 +64,39 @@ test('keyless credentials reject absent and expired Google tokens', async () => 
     await assert.rejects(credential.getAccessToken(), { status: 503 });
   }
 });
+
+test('Google credential failures report safe categories without leaking request or response secrets', async () => {
+  const secret = 'PRIVATE_TOKEN_OR_PROVIDER_DETAILS';
+  const cases = [
+    { url: 'https://sts.googleapis.com/v1/token', status: 400, error: 'invalid_target', description: secret,
+      expected: { stage: 'token-exchange', status: 400, code: 'invalid_target', reason: 'provider-target-invalid' } },
+    { url: 'https://sts.googleapis.com/v1/token', status: 400, error: 'invalid_grant', description: `The given credential is rejected by the attribute condition. ${secret}`,
+      expected: { stage: 'token-exchange', status: 400, code: 'invalid_grant', reason: 'attribute-condition-rejected' } },
+    { url: `https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${secret}:generateAccessToken`, status: 403, error: { status: 'PERMISSION_DENIED', message: secret }, description: secret,
+      expected: { stage: 'service-account-impersonation', status: 403, code: 'PERMISSION_DENIED', reason: 'unclassified' } },
+    { url: `https://${secret}.example/`, status: 9999, error: secret, description: secret,
+      expected: { stage: 'unknown', code: 'unknown', reason: 'unclassified' } },
+  ];
+  for (const scenario of cases) {
+    const reports: unknown[] = [];
+    const credential = keylessCredential(env, {
+      createClient: () => ({
+        credentials: {},
+        getAccessToken: async () => { throw {
+          message: secret,
+          config: { url: scenario.url, headers: { Authorization: secret }, data: secret },
+          response: { status: scenario.status, data: { error: scenario.error, error_description: scenario.description, access_token: secret } },
+        }; },
+      }),
+      getSubjectToken: async () => secret,
+      reportFailure: (diagnostic) => reports.push(diagnostic),
+    });
+    await assert.rejects(credential.getAccessToken(), (error: unknown) => {
+      assert.equal((error as { status: number }).status, 503);
+      assert.ok(!String(error).includes(secret));
+      return true;
+    });
+    assert.deepEqual(reports, [scenario.expected]);
+    assert.ok(!JSON.stringify(reports).includes(secret));
+  }
+});

@@ -6,7 +6,7 @@ type AuthProvider = () => Pick<Auth, 'verifyIdToken' | 'createSessionCookie' | '
 type Environment = Record<string, string | undefined>;
 
 export class AuthError extends Error {
-  constructor(public status: number, message: string) { super(message); }
+  constructor(public status: number, message: string, public reason?: 'account-service-permission' | 'account-service-credentials' | 'account-service-unavailable') { super(message); }
 }
 
 export function sessionCookie(request: Request): string {
@@ -37,12 +37,36 @@ function verifiedIdentity(token: DecodedIdToken) {
   return { id: token.uid, email };
 }
 
+function verificationFailure(error: unknown, operation: 'verify-id-token' | 'verify-session-cookie'): AuthError {
+  const supplied = error && typeof error === 'object' && 'code' in error ? error.code : undefined;
+  const code = typeof supplied === 'string' && /^(auth|app)\/[a-z0-9-]{1,80}$/.test(supplied) ? supplied : 'unknown';
+  if (['auth/id-token-expired', 'auth/id-token-revoked', 'auth/session-cookie-expired', 'auth/session-cookie-revoked'].includes(code)) {
+    return new AuthError(401, 'Your sign-in is no longer valid. Sign in again.');
+  }
+  if (['auth/argument-error', 'auth/invalid-argument', 'auth/invalid-id-token', 'auth/invalid-session-cookie'].includes(code)) {
+    return new AuthError(401, 'Your sign-in could not be verified. Sign in again.');
+  }
+  if (code === 'auth/user-disabled' || code === 'auth/user-not-found') {
+    return new AuthError(403, 'This TTG account is unavailable. Contact TTG for help.');
+  }
+  // Log only a fixed operation and a validated SDK code: never the token,
+  // email, raw provider message, request headers or credential response.
+  console.error('TTG account verification failed', { operation, code });
+  if (code === 'auth/insufficient-permission') {
+    return new AuthError(503, 'TTG’s account service does not have access to complete sign-in. Contact TTG for help.', 'account-service-permission');
+  }
+  if (code === 'auth/invalid-credential' || code === 'app/invalid-credential') {
+    return new AuthError(503, 'TTG’s account service cannot connect. Contact TTG for help.', 'account-service-credentials');
+  }
+  return new AuthError(503, 'TTG’s account service is unavailable. Please try again later.', 'account-service-unavailable');
+}
+
 export async function requireSessionIdentity(request: Request, authProvider: AuthProvider) {
   const cookie = sessionCookie(request);
   const auth = authProvider();
   let decoded;
   try { decoded = await auth.verifySessionCookie(cookie, true); }
-  catch { throw new AuthError(401, 'Your sign-in has expired. Sign in again.'); }
+  catch (error) { throw verificationFailure(error, 'verify-session-cookie'); }
   return verifiedIdentity(decoded);
 }
 
@@ -80,7 +104,7 @@ export async function establishSession(request: Request, authProvider: AuthProvi
   const auth = authProvider();
   let token;
   try { token = await auth.verifyIdToken(idToken, true); }
-  catch { throw new AuthError(401, 'Your sign-in has expired. Sign in again.'); }
+  catch (error) { throw verificationFailure(error, 'verify-id-token'); }
   const identity = verifiedIdentity(token);
   const age = Math.floor(now / 1000) - token.auth_time;
   if (!Number.isSafeInteger(token.auth_time) || age > 300 || age < -60) throw new AuthError(401, 'Sign in again before opening the portal.');
@@ -109,7 +133,7 @@ export async function endSession(request: Request, authProvider: AuthProvider, e
 }
 
 export function authErrorResponse(error: unknown): Response {
-  return Response.json({ error: { message: error instanceof AuthError ? error.message : 'The account service could not be reached. Try again.' } }, {
+  return Response.json({ error: { message: error instanceof AuthError ? error.message : 'The account service could not be reached. Try again.', ...(error instanceof AuthError && error.reason ? { code: error.reason } : {}) } }, {
     status: error instanceof AuthError ? error.status : 503,
     headers: { 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' },
   });
