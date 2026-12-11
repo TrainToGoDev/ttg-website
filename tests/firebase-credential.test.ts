@@ -133,3 +133,35 @@ test('Google credential failures report safe categories without leaking request 
     assert.ok(!JSON.stringify(reports).includes(secret));
   }
 });
+
+test('failed token exchange identifies the runtime workload without logging the JWT or other claims', async () => {
+  const expected = 'owner:we-train-2-go:project:project-gx62t:environment:production';
+  const privateValue = 'PRIVATE_SIGNED_TOKEN_AND_EMAIL';
+  for (const scenario of [
+    { subject: expected, provider: env.GCP_AUDIENCE, reported: expected, subjectMatches: true, providerMatches: true },
+    { subject: expected.replace(':production', ':preview'), provider: env.GCP_AUDIENCE, reported: expected.replace(':production', ':preview'), subjectMatches: false, providerMatches: true },
+    { subject: expected, provider: env.GCP_AUDIENCE.replace('/providers/vercel', '/providers/another-provider'), reported: expected, subjectMatches: true, providerMatches: false },
+    { subject: privateValue, provider: env.GCP_AUDIENCE, reported: 'unrecognized-subject', subjectMatches: false, providerMatches: true },
+  ]) {
+    const jwt = `header.${Buffer.from(JSON.stringify({ sub: scenario.subject, email: privateValue, private: privateValue })).toString('base64url')}.signature`;
+    const reports: unknown[] = [];
+    const credential = keylessCredential({ ...env, GCP_AUDIENCE: scenario.provider }, {
+      createClient: (options) => ({
+        credentials: {},
+        async getAccessToken() {
+          const supplier = options.subject_token_supplier!;
+          const { transporter } = new IdentityPoolClient(options);
+          assert.equal(await supplier.getSubjectToken({ audience: options.audience, subjectTokenType: options.subject_token_type, transporter }), jwt);
+          throw { response: { status: 400, data: { error: 'unauthorized_client', error_description: 'The given credential is rejected by the attribute condition.' } } };
+        },
+      }),
+      getSubjectToken: async () => jwt,
+      reportFailure: (diagnostic) => reports.push(diagnostic),
+    });
+    await assert.rejects(credential.getAccessToken(), { status: 503 });
+    assert.deepEqual(reports, [{ stage: 'unknown', status: 400, code: 'unauthorized_client', reason: 'attribute-condition-rejected',
+      workload: { subject: scenario.reported, subjectMatchesExpected: scenario.subjectMatches, providerMatchesExpected: scenario.providerMatches } }]);
+    assert.ok(!JSON.stringify(reports).includes(privateValue));
+    assert.ok(!JSON.stringify(reports).includes(jwt));
+  }
+});

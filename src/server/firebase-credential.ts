@@ -8,7 +8,24 @@ type CredentialDiagnostic = {
   status?: number;
   code: string;
   reason: 'attribute-condition-rejected' | 'provider-target-invalid' | 'issuer-mismatch' | 'unclassified';
+  workload?: { subject: string; subjectMatchesExpected: boolean; providerMatchesExpected: boolean };
 };
+
+const expectedSubject = 'owner:we-train-2-go:project:project-gx62t:environment:production';
+const expectedProvider = 'https://iam.googleapis.com/projects/1077518566095/locations/global/workloadIdentityPools/vercel/providers/vercel';
+
+// Decode only a bounded public workload label for diagnostics. This is not
+// token verification and must never be used to make an access decision.
+function diagnosticSubject(token: string): string {
+  try {
+    if (token.length > 16384) return 'unrecognized-subject';
+    const parts = token.split('.');
+    if (parts.length !== 3 || !/^[A-Za-z0-9_-]{1,8192}$/.test(parts[1])) return 'unrecognized-subject';
+    const subject: unknown = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'))?.sub;
+    return typeof subject === 'string' && /^owner:[A-Za-z0-9_-]{1,100}:project:[A-Za-z0-9_-]{1,100}:environment:[A-Za-z0-9_-]{1,100}$/.test(subject)
+      ? subject : 'unrecognized-subject';
+  } catch { return 'unrecognized-subject'; }
+}
 
 // Google errors can contain request headers and JWTs. Only report fixed categories.
 function credentialDiagnostic(error: unknown): CredentialDiagnostic {
@@ -58,6 +75,7 @@ export function keylessCredential(
     || !email || !/^[a-z0-9-]+@[a-z0-9-]+\.iam\.gserviceaccount\.com$/.test(email)) {
     throw new AuthError(503, 'Keyless account credentials are not configured.');
   }
+  let workload: CredentialDiagnostic['workload'];
   const client = dependencies.createClient({
     type: 'external_account',
     // Google's STS audience is a resource name, while the Vercel JWT's aud
@@ -68,7 +86,13 @@ export function keylessCredential(
     service_account_impersonation_url: `https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${email}:generateAccessToken`,
     scopes: ['https://www.googleapis.com/auth/cloud-platform'],
     subject_token_supplier: {
-      getSubjectToken: () => dependencies.getSubjectToken({ audience }),
+      async getSubjectToken() {
+        workload = undefined;
+        const token = await dependencies.getSubjectToken({ audience });
+        const subject = diagnosticSubject(token);
+        workload = { subject, subjectMatchesExpected: subject === expectedSubject, providerMatchesExpected: audience === expectedProvider };
+        return token;
+      },
     },
   });
   return {
@@ -77,7 +101,7 @@ export function keylessCredential(
       try {
         ({ token } = await client.getAccessToken());
       } catch (error) {
-        const diagnostic = credentialDiagnostic(error);
+        const diagnostic = { ...credentialDiagnostic(error), ...(workload ? { workload } : {}) };
         if (dependencies.reportFailure) dependencies.reportFailure(diagnostic);
         else console.error('TTG Google credential exchange failed', diagnostic);
         throw new AuthError(503, 'The account service could not connect to Google. Please try again later.', 'account-service-credentials');
