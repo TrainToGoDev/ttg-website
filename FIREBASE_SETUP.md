@@ -32,6 +32,7 @@ Use the existing `vercel` pool and provider in `apt-impact-515818-d3`. Confirm t
 
 - Issuer: `https://oidc.vercel.com/we-train-2-go`.
 - Audience: Google's default audience, matching `GCP_AUDIENCE` above.
+- The Vercel JWT uses that HTTPS audience URL. The server converts it to the `//iam.googleapis.com/...` resource name for Google's STS request; these are separate audience fields. Keep `GCP_AUDIENCE` as the HTTPS URL.
 - Mapping: `google.subject = assertion.sub`.
 - Attribute condition: `assertion.sub == 'owner:we-train-2-go:project:project-gx62t:environment:production'`.
 - On `ttg-vercel@apt-impact-515818-d3.iam.gserviceaccount.com`, grant Workload Identity User to exactly this principal:

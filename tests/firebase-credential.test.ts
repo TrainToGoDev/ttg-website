@@ -1,12 +1,45 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { IdentityPoolClient, type IdentityPoolClientOptions } from 'google-auth-library';
+import { gaxios, IdentityPoolClient, type IdentityPoolClientOptions } from 'google-auth-library';
 import { keylessCredential } from '../src/server/firebase-credential.ts';
 
 const env = {
   GCP_AUDIENCE: 'https://iam.googleapis.com/projects/1077518566095/locations/global/workloadIdentityPools/vercel/providers/vercel',
   FIREBASE_CLIENT_EMAIL: 'ttg-vercel@apt-impact-515818-d3.iam.gserviceaccount.com',
 };
+
+test('the Google SDK exchanges the resource audience before impersonating the service account', async (context) => {
+  const requests: string[] = [];
+  context.mock.method(gaxios.Gaxios.prototype, 'request', async (options: gaxios.GaxiosOptions) => {
+    const url = String(options.url);
+    requests.push(url);
+    let data;
+    if (url === 'https://sts.googleapis.com/v1/token') {
+      assert.ok(options.data instanceof URLSearchParams);
+      assert.equal(options.data.get('audience'), '//iam.googleapis.com/projects/1077518566095/locations/global/workloadIdentityPools/vercel/providers/vercel');
+      assert.equal(options.data.get('subject_token'), 'fictional-vercel-jwt');
+      assert.equal(options.data.get('subject_token_type'), 'urn:ietf:params:oauth:token-type:jwt');
+      assert.equal(new Headers(options.headers).get('authorization'), null);
+      data = { access_token: 'fictional-federated-token', expires_in: 3600, token_type: 'Bearer' };
+    } else {
+      assert.equal(url, `https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${env.FIREBASE_CLIENT_EMAIL}:generateAccessToken`);
+      assert.equal(new Headers(options.headers).get('authorization'), 'Bearer fictional-federated-token');
+      data = { accessToken: 'fictional-service-token', expireTime: new Date(Date.now() + 3600000).toISOString() };
+    }
+    return { data, status: 200, statusText: 'OK', headers: new Headers(), config: options };
+  });
+  const credential = keylessCredential(env, {
+    createClient: (options) => new IdentityPoolClient(options),
+    getSubjectToken: async (options) => {
+      assert.equal(options?.audience, env.GCP_AUDIENCE);
+      return 'fictional-vercel-jwt';
+    },
+  });
+  const result = await credential.getAccessToken();
+  assert.equal(result.access_token, 'fictional-service-token');
+  assert.ok(result.expires_in > 3500);
+  assert.equal(requests.length, 2);
+});
 
 test('keyless Firebase uses fixed Google endpoints and retrieves a fresh Vercel subject token when Google refreshes', async () => {
   let calls = 0;
@@ -34,7 +67,7 @@ test('keyless Firebase uses fixed Google endpoints and retrieves a fresh Vercel 
   assert.ok(first.expires_in > 3500 && first.expires_in <= 3600);
   await credential.getAccessToken();
   assert.deepEqual(subjects, ['subject-1', 'subject-2']);
-  assert.equal(config!.audience, env.GCP_AUDIENCE);
+  assert.equal(config!.audience, '//iam.googleapis.com/projects/1077518566095/locations/global/workloadIdentityPools/vercel/providers/vercel');
   assert.equal(config!.token_url, 'https://sts.googleapis.com/v1/token');
   assert.equal(config!.service_account_impersonation_url, `https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${env.FIREBASE_CLIENT_EMAIL}:generateAccessToken`);
   assert.deepEqual(config!.scopes, ['https://www.googleapis.com/auth/cloud-platform']);

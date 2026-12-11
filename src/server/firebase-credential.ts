@@ -60,7 +60,9 @@ export function keylessCredential(
   }
   const client = dependencies.createClient({
     type: 'external_account',
-    audience,
+    // Google's STS audience is a resource name, while the Vercel JWT's aud
+    // remains the HTTPS provider URL. STS rejects the HTTPS form with 400.
+    audience: audience.slice('https:'.length),
     subject_token_type: 'urn:ietf:params:oauth:token-type:jwt',
     token_url: 'https://sts.googleapis.com/v1/token',
     service_account_impersonation_url: `https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${email}:generateAccessToken`,
