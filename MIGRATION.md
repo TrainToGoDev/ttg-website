@@ -68,3 +68,9 @@ Production diagnostics reported Google's HTTP 400 `invalid_request`. A request-f
 The server now sends the provider resource name to Google's `IdentityPoolClient`, while continuing to request the Vercel JWT with the HTTPS audience URL. Keep `GCP_AUDIENCE` in Vercel unchanged as an HTTPS URL. This corrects the demonstrated request-format bug without changing the provider, trust condition or service-account permissions. The provider issuer must separately be `https://oidc.vercel.com/we-train-2-go` (a slash before the team name, not a dot). Live sign-in must still be retested after deployment.
 
 Reference: [Google STS token request fields](https://docs.cloud.google.com/iam/docs/reference/sts/rest/v1/TopLevel/token).
+
+## Runtime workload identity diagnosis
+
+After the STS audience correction, production reached Google's provider condition and returned `unauthorized_client` / `attribute-condition-rejected`. The Vercel dashboard shows the expected production subject; that displayed example does not establish the subject in the runtime token sent to Google. The provider ID has now been confirmed as `vercel` by the owner.
+
+On a credential failure, diagnostics now include only the runtime's bounded public workload subject and booleans comparing that subject and provider target with TTG's expected configuration. Malformed or unexpected subject formats are replaced with a fixed marker. The token, signature, other claims, raw provider error and write-only environment value are never logged. Decoding is for diagnostics only and changes no authentication or authorization decision. Inspect these fields after deployment and a fresh sign-in before changing Google's access condition.
