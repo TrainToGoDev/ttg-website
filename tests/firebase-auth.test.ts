@@ -3,7 +3,7 @@ import test from 'node:test';
 import type { Auth, DecodedIdToken } from 'firebase-admin/auth';
 import { AuthError, authErrorResponse, endSession, enrollTrainer, establishSession, requireOrigin, requireSessionIdentity, sessionDuration } from '../src/server/firebase-auth-core.ts';
 import { accountAccess } from '../src/server/account-access.ts';
-import { safeReturnPath } from '../src/client/auth-path.ts';
+import { selectedPortalPath, safeReturnPath } from '../src/client/auth-path.ts';
 import { clearServerSession, exchangeServerSession } from '../src/client/account-session.ts';
 
 const env = { APP_ORIGIN: 'https://ttg.example', NODE_ENV: 'production' };
@@ -222,4 +222,13 @@ test('expired session exchange restores sign-in while service failures preserve 
     return Response.json({ error: { message: 'Sign in again.' } }, { status: 401 });
   }), /Sign in again/);
   assert.equal(resets, 1);
+});
+
+test('selected parent portal overrides trainer return links and existing trainer routing', () => {
+  assert.equal(selectedPortalPath('/trainer/?add-player=1', 'parent'), '/family/');
+  assert.equal(selectedPortalPath('/trainer/', 'parent'), '/family/');
+  assert.equal(selectedPortalPath('/family/players/12345678-1234-1234-1234-123456789abc/', 'parent'), '/family/players/12345678-1234-1234-1234-123456789abc/');
+  assert.equal(selectedPortalPath('/family/', 'trainer'), '/trainer/');
+  assert.equal(selectedPortalPath('/trainer/?add-player=1#add-player', 'trainer'), '/trainer/?add-player=1#add-player');
+  assert.equal(selectedPortalPath('https://attacker.example', 'parent'), '/family/');
 });

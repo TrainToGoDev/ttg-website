@@ -48,3 +48,9 @@ The Firebase app, service account and identity pool now use the same project, `a
 This trust allows only production for the named team and project. A renamed project or a preview has a different subject and needs a deliberate trust change. Do not widen it to the entire pool.
 
 References: [Firebase password accounts](https://firebase.google.com/docs/auth/web/password-auth), [Firebase server sessions](https://firebase.google.com/docs/auth/admin/manage-cookies), [Vercel to Google Cloud](https://vercel.com/docs/oidc/gcp).
+
+## Parent portal and child linking
+
+Selecting Parent at sign-in opens the family portal even when the sign-in URL returns from a trainer page or the account also has trainer access. This portal choice does not revoke previously granted trainer permissions.
+
+A child appears only after the trainer opens the child’s Edit profile, enters the parent’s verified sign-in email in Parent sign-in email, and saves the profile. The parent then opens `/family/`. Creating a parent account does not create or automatically claim a child record.

@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { createUserWithEmailAndPassword, inMemoryPersistence, onAuthStateChanged, sendEmailVerification, sendPasswordResetEmail, setPersistence, signInWithEmailAndPassword, signOut, type User } from 'firebase/auth';
 import { clientAuth, localAccounts } from '@/client/firebase-auth';
-import { safeReturnPath } from '@/client/auth-path';
+import { selectedPortalPath, safeReturnPath } from '@/client/auth-path';
 import { clearServerSession, exchangeServerSession } from '@/client/account-session';
 import { SiteShell } from './site-shell';
 import styles from './live-portal.module.css';
@@ -58,7 +58,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
       if (!sessionResponse.ok) throw new Error(session?.error?.message ?? 'Your account access could not be checked. Try again.');
       destination = session.trainer ? '/trainer/' : '/family/';
     }
-    window.location.assign(destination);
+    window.location.assign(selectedPortalPath(destination, accountType));
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
