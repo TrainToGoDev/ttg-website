@@ -4,7 +4,7 @@ import { handlePortalRequest } from '../src/server/portal-handler.ts';
 import { makeEnv, ownerEmail } from './helper.js';
 
 const origin = 'https://ttg.example';
-const owner = { id: 'firebase-owner', email: ownerEmail };
+const owner = { id: 'firebase-owner', email: ownerEmail, trainer: true };
 const url = `${origin}/api/trainer/players/`;
 const dependencies = (env = makeEnv(), identity = owner) => ({ origin, environment: () => env, identify: async () => identity });
 
@@ -33,11 +33,11 @@ test('Vercel uses verified identity, normalizes API slashes, and isolates traine
   assert.equal((await own.json()).players[0].id, player.id);
   const foreignTrainer = await handlePortalRequest(new Request(url, { headers: {
     'oai-authenticated-user-id': owner.id, 'oai-authenticated-user-email': owner.email,
-  } }), dependencies(env, { id: 'different-trainer', email: owner.email }));
+  } }), dependencies(env, { id: 'different-trainer', email: owner.email, trainer: true }));
   assert.deepEqual((await foreignTrainer.json()).players, []);
-  const parent = await handlePortalRequest(new Request(`${origin}/api/family/players/`), dependencies(env, { id: 'parent', email: 'parent@ttg.test' }));
+  const parent = await handlePortalRequest(new Request(`${origin}/api/family/players/`), dependencies(env, { id: 'parent', email: 'parent@ttg.test', trainer: false }));
   assert.deepEqual((await parent.json()).players, []);
-  const trainerDenied = await handlePortalRequest(new Request(url), dependencies(env, { id: 'parent', email: 'parent@ttg.test' }));
+  const trainerDenied = await handlePortalRequest(new Request(url), dependencies(env, { id: 'parent', email: 'parent@ttg.test', trainer: false }));
   assert.equal(trainerDenied.status, 403);
 });
 
@@ -98,4 +98,14 @@ test('production portal never seeds demo players into an empty trainer roster', 
   assert.equal(seed.status, 404);
   const roster = await handlePortalRequest(new Request(url), deps);
   assert.deepEqual((await roster.json()).players, []);
+});
+
+test('parent requests never reach trainer storage even with an old configured trainer email', async () => {
+  for (const method of ['GET', 'POST', 'PATCH', 'DELETE']) {
+    const response = await handlePortalRequest(new Request(url, { method, headers: { origin } }), {
+      origin, identify: async () => ({ id: 'parent', email: owner.email, trainer: false }),
+      environment: () => assert.fail('Parent requests must stop before trainer storage or allowlists.'),
+    });
+    assert.equal(response.status, 403);
+  }
 });

@@ -1,4 +1,5 @@
 import type { Auth, DecodedIdToken } from 'firebase-admin/auth';
+import { accountAccess } from './account-access';
 import { firebaseHttpDiagnostic } from './firebase-http-diagnostic';
 
 export const sessionCookieName = 'ttg_session';
@@ -140,7 +141,7 @@ export function authErrorResponse(error: unknown): Response {
   });
 }
 
-export async function enrollTrainer(request: Request, authProvider: AuthProvider, env: Environment = process.env) {
+async function enrollAccount(request: Request, authProvider: AuthProvider, accountType: 'parent' | 'trainer', env: Environment) {
   requireOrigin(request, env);
   // HTTP adapters can provide a stream for a POST with zero bytes.
   // Permit the empty request while rejecting any caller-supplied fields.
@@ -160,8 +161,22 @@ export async function enrollTrainer(request: Request, authProvider: AuthProvider
   const identity = await requireSessionIdentity(request, authProvider);
   const auth = authProvider();
   const user = await auth.getUser(identity.id);
-  if (user.customClaims?.ttgTrainer !== true) {
-    await auth.setCustomUserClaims(identity.id, { ...user.customClaims, ttgTrainer: true });
+  const claims = user.customClaims ?? {};
+  const currentType = claims.ttgAccountType === 'parent' ? 'parent'
+    : claims.ttgAccountType === 'trainer' || accountAccess(identity.email, claims, env).trainer ? 'trainer' : undefined;
+  if (currentType && currentType !== accountType) {
+    throw new AuthError(403, `This is a ${currentType} account. Sign in as ${currentType === 'parent' ? 'Parent' : 'Trainer'}.`);
   }
-  return Response.json({ trainer: true }, { headers: { 'Cache-Control': 'private, no-store' } });
+  if (claims.ttgAccountType !== accountType || claims.ttgTrainer !== (accountType === 'trainer')) {
+    await auth.setCustomUserClaims(identity.id, { ...claims, ttgAccountType: accountType, ttgTrainer: accountType === 'trainer' });
+  }
+  return Response.json({ trainer: accountType === 'trainer' }, { headers: { 'Cache-Control': 'private, no-store' } });
+}
+
+export function enrollTrainer(request: Request, authProvider: AuthProvider, env: Environment = process.env) {
+  return enrollAccount(request, authProvider, 'trainer', env);
+}
+
+export function enrollParent(request: Request, authProvider: AuthProvider, env: Environment = process.env) {
+  return enrollAccount(request, authProvider, 'parent', env);
 }

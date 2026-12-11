@@ -51,6 +51,6 @@ References: [Firebase password accounts](https://firebase.google.com/docs/auth/w
 
 ## Parent portal and child linking
 
-Selecting Parent at sign-in opens the family portal even when the sign-in URL returns from a trainer page or the account also has trainer access. This portal choice does not revoke previously granted trainer permissions.
+Selecting Parent at sign-in opens the family portal even when the sign-in URL returns from a trainer page or the account also has trainer access. The server records parent accounts separately and rejects attempts to enroll them as trainers. Existing trainer accounts must sign in as Trainer; changing the selector does not silently change an existing account role. Parent accounts are redirected to the family portal before trainer pages render, and trainer APIs return 403 before accessing storage.
 
 A child appears only after the trainer opens the child’s Edit profile, enters the parent’s verified sign-in email in Parent sign-in email, and saves the profile. The parent then opens `/family/`. Creating a parent account does not create or automatically claim a child record.

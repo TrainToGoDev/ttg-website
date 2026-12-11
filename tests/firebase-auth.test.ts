@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Auth, DecodedIdToken } from 'firebase-admin/auth';
-import { AuthError, authErrorResponse, endSession, enrollTrainer, establishSession, requireOrigin, requireSessionIdentity, sessionDuration } from '../src/server/firebase-auth-core.ts';
+import { AuthError, authErrorResponse, endSession, enrollParent, enrollTrainer, establishSession, requireOrigin, requireSessionIdentity, sessionDuration } from '../src/server/firebase-auth-core.ts';
 import { accountAccess } from '../src/server/account-access.ts';
 import { selectedPortalPath, safeReturnPath } from '../src/client/auth-path.ts';
 import { clearServerSession, exchangeServerSession } from '../src/client/account-session.ts';
@@ -141,7 +141,7 @@ test('verified adults may enroll only their own account as trainer without recei
   });
   const response = await enrollTrainer(enrollment, candidate.provider, env);
   assert.deepEqual(await response.json(), { trainer: true });
-  assert.deepEqual(assigned, [{ id: 'firebase-user', claims: { subscription: 'existing', ttgTrainer: true } }]);
+  assert.deepEqual(assigned, [{ id: 'firebase-user', claims: { subscription: 'existing', ttgTrainer: true, ttgAccountType: 'trainer' } }]);
   const accessEnv = { TTG_OWNER_EMAIL: 'owner@example.com' };
   assert.deepEqual(accountAccess('parent@example.com', { ttgTrainer: true }, accessEnv), { trainer: true, canRecordConsent: false });
   assert.deepEqual(accountAccess('owner@example.com', {}, accessEnv), { trainer: true, canRecordConsent: true });
@@ -167,7 +167,7 @@ test('trainer registration rejects unverified, unsigned, cross-origin and role-b
 
 test('trainer enrollment accepts an empty HTTP request stream without accepting account fields', async () => {
   const candidate = fakeAuth({
-    getUser: async () => ({ customClaims: { ttgTrainer: true } }) as never,
+    getUser: async () => ({ customClaims: { ttgTrainer: true, ttgAccountType: 'trainer' } }) as never,
   });
   const empty = new Request(`${env.APP_ORIGIN}/api/auth/trainer/`, {
     method: 'POST', body: '', headers: { origin: env.APP_ORIGIN, cookie: 'ttg_session=signed-cookie' },
@@ -231,4 +231,28 @@ test('selected parent portal overrides trainer return links and existing trainer
   assert.equal(selectedPortalPath('/family/', 'trainer'), '/trainer/');
   assert.equal(selectedPortalPath('/trainer/?add-player=1#add-player', 'trainer'), '/trainer/?add-player=1#add-player');
   assert.equal(selectedPortalPath('https://attacker.example', 'parent'), '/family/');
+});
+
+test('parent enrollment persists parent role and cannot be upgraded by trainer sign-in', async () => {
+  let claims: Record<string, unknown> = { subscription: 'existing' };
+  const candidate = fakeAuth({ getUser: async () => ({ customClaims: claims }) as never,
+    setCustomUserClaims: async (_id, value) => { claims = { ...value }; } });
+  assert.equal((await enrollParent(request('DELETE'), candidate.provider, env)).status, 200);
+  assert.deepEqual(claims, { subscription: 'existing', ttgAccountType: 'parent', ttgTrainer: false });
+  await assert.rejects(enrollTrainer(request('DELETE'), candidate.provider, env), { status: 403 });
+  assert.deepEqual(accountAccess('parent@example.com', { ...claims, ttgTrainer: true }, { TTG_TRAINER_EMAILS: 'parent@example.com' }), { trainer: false, canRecordConsent: false });
+});
+
+test('parent enrollment requires verified own session, same origin, and empty input', async () => {
+  const candidate = fakeAuth({ getUser: async () => assert.fail('Invalid parent enrollment must not reach account writes.') });
+  await assert.rejects(enrollParent(request('POST', { trainer: true }), candidate.provider, env), { status: 400 });
+  await assert.rejects(enrollParent(request('DELETE', undefined, 'https://foreign.test'), candidate.provider, env), { status: 403 });
+  candidate.token.email_verified = false;
+  await assert.rejects(enrollParent(request('DELETE'), candidate.provider, env), { status: 403 });
+});
+
+test('sign-in cannot silently change an existing trainer account into a parent account', async () => {
+  const candidate = fakeAuth({ getUser: async () => ({ customClaims: { ttgTrainer: true } }) as never,
+    setCustomUserClaims: async () => assert.fail('Existing account roles must not be changed by sign-in selection.') });
+  await assert.rejects(enrollParent(request('DELETE'), candidate.provider, env), { status: 403 });
 });

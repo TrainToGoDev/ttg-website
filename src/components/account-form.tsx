@@ -46,10 +46,10 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
       try { await signOut(clientAuth()); }
       finally { setUser(null); setNotice(''); }
     });
-    if (accountType === 'trainer') {
-      const enrollment = await fetch('/api/auth/trainer/', { method: 'POST', cache: 'no-store' });
+    {
+      const enrollment = await fetch(accountType === 'trainer' ? '/api/auth/trainer/' : '/api/auth/parent/', { method: 'POST', cache: 'no-store' });
       const enrolled = await enrollment.json().catch(() => null);
-      if (!enrollment.ok) throw new Error(enrolled?.error?.message ?? 'Trainer access could not be saved. Try again.');
+      if (!enrollment.ok) throw new Error(enrolled?.error?.message ?? 'Account access could not be saved. Try again.');
     }
     let destination = returnPath;
     if (!destination) {

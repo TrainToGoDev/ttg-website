@@ -2,7 +2,7 @@ import { handleTrainerApi } from '../../worker/trainer-api.js';
 import { handleFamilyApi } from '../../worker/family-api.js';
 import { json } from '../../worker/private-request.js';
 import { developmentCatalog, retiredShootingDrills, tiers } from '../domain/catalog';
-import { requireOrigin } from './firebase-auth-core';
+import { AuthError, requireOrigin } from './firebase-auth-core';
 
 type Identity = { id: string; email: string; trainer?: boolean };
 type PortalDependencies = {
@@ -29,6 +29,7 @@ export async function handlePortalRequest(request: Request, dependencies: Portal
     }
 
     const identity = await dependencies.identify(request);
+    if (trainer && identity.trainer !== true) throw new AuthError(403, 'Trainer access is required.');
     // Production rosters contain only players added by their trainer.
     if (url.pathname === '/api/trainer/players/demo-roster') return json({ error: { message: 'Page unavailable.' } }, 404);
     const headers = new Headers(request.headers);
