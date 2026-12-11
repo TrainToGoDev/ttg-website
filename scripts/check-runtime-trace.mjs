@@ -10,6 +10,7 @@ const root = process.cwd();
 const origin = 'https://ttg-runtime.test';
 const routes = [
   { entry: 'auth/session', url: '/api/auth/session/', method: 'GET' },
+  { entry: 'auth/parent', url: '/api/auth/parent/', method: 'POST' },
   { entry: 'auth/trainer', url: '/api/auth/trainer/', method: 'POST' },
   { entry: 'trainer/[...path]', url: '/api/trainer/players/', method: 'GET' },
   { entry: 'family/[...path]', url: '/api/family/players/', method: 'GET' },

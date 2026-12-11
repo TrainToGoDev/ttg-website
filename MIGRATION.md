@@ -13,7 +13,7 @@ Prepared December 4, 2026, from GitHub main commit `ec0fcd6bd42235a26c185bac30e8
 
 ## Configuration and live checks still required
 
-The existing Firebase web app is `train-to-go`. The provided service account and identity pool are in `apt-impact-515818-d3`, pool-host project number `1077518566095`. The Firebase app settings must continue to match `train-to-go`.
+The owner selected `apt-impact-515818-d3` for Firebase because the previous `train-to-go` project was inaccessible. The Firebase web app, service account and identity pool now share project `apt-impact-515818-d3`, project number `1077518566095`. Use the new web app values in `FIREBASE_SETUP.md`; old Firebase accounts must be recreated. The historical diagnosis below describes the previous project.
 
 Confirm Email/Password is enabled, add the receiving domains, verify Google trust and IAM grants, and set Vercel production variables in [Firebase setup](FIREBASE_SETUP.md). Never commit actual environment files or a private database token. This branch contains no private environment file or credentials.
 
@@ -88,3 +88,9 @@ The detailed response identified Identity Toolkit as disabled in the service-acc
 The final impersonated service-account token now requests both `cloud-platform` and `userinfo.email`. The intermediate STS token retains only the cloud-platform scope needed for impersonation. The real Google SDK transport test checks both request bodies; it rejected the prior configuration before the correction. The service account, IAM roles, provider condition and all user/session verification checks remain unchanged. Retest live sign-in after deployment before declaring authentication fixed.
 
 Reference: [Firebase Admin setup — Set scopes for Realtime Database and Authentication](https://firebase.google.com/docs/admin/setup).
+
+## Move Firebase into the owner-accessible Google project
+
+On December 11, 2026, the owner supplied the Firebase web app configuration for `apt-impact-515818-d3`. All five Firebase client/server project settings were saved and their values verified in Vercel for Production and Preview. A production rebuild from main commit `ce020520d2c72e8ebe384b119667760f4a18353f`, deployment `C5gFvsarRJw3ps9BiEAcbnh7QKeA`, completed without build cache. Vercel reported Ready and assigned `www.wetraintogo.com`. The existing keyless provider and service account were preserved.
+
+Account recreation, email verification, production session creation, and saved roster acceptance checks remain required. A successful build alone does not establish that sign-in works.
