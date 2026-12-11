@@ -80,3 +80,11 @@ On a credential failure, diagnostics now include only the runtime's bounded publ
 The saved Google condition contained `enviornment`; correcting it allowed STS exchange. Granting the production workload access to the service account then allowed impersonation. Requests now reach Firebase's `train-to-go/accounts:lookup` endpoint but report `auth/internal-error`. The owner confirmed the Firebase Admin grant initially existed in `apt-impact-515818-d3`, then reported adding Firebase Authentication Admin in `train-to-go`. A subsequent attempt still failed; the exact Firebase response was not in the deployed log.
 
 Firebase Admin 14.5 exposes the underlying response as `httpResponse`. Verification logs now include only its HTTP status, allowlisted Google status/reason codes, the known Identity Toolkit service label, and a fixed label for either known project when Google supplies consumer metadata. Headers, raw messages, response bodies, account data and credentials remain excluded. Use this evidence to distinguish an API/consumer configuration failure from access denial or an upstream outage before making further permission changes. This diagnostic does not establish that login works.
+
+## Firebase service-account email scope
+
+The detailed response identified Identity Toolkit as disabled in the service-account project `apt-impact-515818-d3`. After the owner enabled it, Firebase returned HTTP 400 with `auth/insufficient-permission`. The custom keyless credential requested only `cloud-platform`, omitting `userinfo.email`, which is included in Firebase Admin's standard scopes and required for Firebase Authentication.
+
+The final impersonated service-account token now requests both `cloud-platform` and `userinfo.email`. The intermediate STS token retains only the cloud-platform scope needed for impersonation. The real Google SDK transport test checks both request bodies; it rejected the prior configuration before the correction. The service account, IAM roles, provider condition and all user/session verification checks remain unchanged. Retest live sign-in after deployment before declaring authentication fixed.
+
+Reference: [Firebase Admin setup — Set scopes for Realtime Database and Authentication](https://firebase.google.com/docs/admin/setup).
