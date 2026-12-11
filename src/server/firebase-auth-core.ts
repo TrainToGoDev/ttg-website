@@ -1,4 +1,5 @@
 import type { Auth, DecodedIdToken } from 'firebase-admin/auth';
+import { firebaseHttpDiagnostic } from './firebase-http-diagnostic';
 
 export const sessionCookieName = 'ttg_session';
 export const sessionDuration = 5 * 24 * 60 * 60 * 1000;
@@ -51,7 +52,7 @@ function verificationFailure(error: unknown, operation: 'verify-id-token' | 'ver
   }
   // Log only a fixed operation and a validated SDK code: never the token,
   // email, raw provider message, request headers or credential response.
-  console.error('TTG account verification failed', { operation, code });
+  console.error('TTG account verification failed', { operation, code, ...firebaseHttpDiagnostic(error) });
   if (code === 'auth/insufficient-permission') {
     return new AuthError(503, 'TTG’s account service does not have access to complete sign-in. Contact TTG for help.', 'account-service-permission');
   }
