@@ -84,7 +84,9 @@ export function keylessCredential(
     subject_token_type: 'urn:ietf:params:oauth:token-type:jwt',
     token_url: 'https://sts.googleapis.com/v1/token',
     service_account_impersonation_url: `https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${email}:generateAccessToken`,
-    scopes: ['https://www.googleapis.com/auth/cloud-platform'],
+    // Firebase Authentication also needs the service account's email scope.
+    // cloud-platform alone can yield INSUFFICIENT_PERMISSION despite IAM grants.
+    scopes: ['https://www.googleapis.com/auth/cloud-platform', 'https://www.googleapis.com/auth/userinfo.email'],
     subject_token_supplier: {
       async getSubjectToken() {
         workload = undefined;

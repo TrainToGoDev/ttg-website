@@ -19,11 +19,14 @@ test('the Google SDK exchanges the resource audience before impersonating the se
       assert.equal(options.data.get('audience'), '//iam.googleapis.com/projects/1077518566095/locations/global/workloadIdentityPools/vercel/providers/vercel');
       assert.equal(options.data.get('subject_token'), 'fictional-vercel-jwt');
       assert.equal(options.data.get('subject_token_type'), 'urn:ietf:params:oauth:token-type:jwt');
+      assert.equal(options.data.get('scope'), 'https://www.googleapis.com/auth/cloud-platform');
       assert.equal(new Headers(options.headers).get('authorization'), null);
       data = { access_token: 'fictional-federated-token', expires_in: 3600, token_type: 'Bearer' };
     } else {
       assert.equal(url, `https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${env.FIREBASE_CLIENT_EMAIL}:generateAccessToken`);
       assert.equal(new Headers(options.headers).get('authorization'), 'Bearer fictional-federated-token');
+      assert.ok(options.data && typeof options.data === 'object' && 'scope' in options.data);
+      assert.deepEqual(options.data.scope, ['https://www.googleapis.com/auth/cloud-platform', 'https://www.googleapis.com/auth/userinfo.email']);
       data = { accessToken: 'fictional-service-token', expireTime: new Date(Date.now() + 3600000).toISOString() };
     }
     return { data, status: 200, statusText: 'OK', headers: new Headers(), config: options };
@@ -70,7 +73,7 @@ test('keyless Firebase uses fixed Google endpoints and retrieves a fresh Vercel 
   assert.equal(config!.audience, '//iam.googleapis.com/projects/1077518566095/locations/global/workloadIdentityPools/vercel/providers/vercel');
   assert.equal(config!.token_url, 'https://sts.googleapis.com/v1/token');
   assert.equal(config!.service_account_impersonation_url, `https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${env.FIREBASE_CLIENT_EMAIL}:generateAccessToken`);
-  assert.deepEqual(config!.scopes, ['https://www.googleapis.com/auth/cloud-platform']);
+  assert.deepEqual(config!.scopes, ['https://www.googleapis.com/auth/cloud-platform', 'https://www.googleapis.com/auth/userinfo.email']);
 });
 
 test('keyless configuration rejects non-Google destinations and malformed identities before creating a client', () => {
