@@ -3,6 +3,41 @@ import { getVercelOidcToken } from '@vercel/oidc';
 import type { Credential } from 'firebase-admin/app';
 import { AuthError } from './firebase-auth-core';
 
+type CredentialDiagnostic = {
+  stage: 'token-exchange' | 'service-account-impersonation' | 'unknown';
+  status?: number;
+  code: string;
+  reason: 'attribute-condition-rejected' | 'provider-target-invalid' | 'issuer-mismatch' | 'unclassified';
+};
+
+// Google errors can contain request headers and JWTs. Only report fixed categories.
+function credentialDiagnostic(error: unknown): CredentialDiagnostic {
+  const failure = error as { config?: { url?: unknown }; response?: { status?: unknown; config?: { url?: unknown }; data?: { error?: unknown; error_description?: unknown } } } | null;
+  const response = failure?.response;
+  const url = response?.config?.url ?? failure?.config?.url;
+  let stage: CredentialDiagnostic['stage'] = 'unknown';
+  try {
+    const host = new URL(typeof url === 'string' ? url : '').hostname;
+    if (host === 'sts.googleapis.com') stage = 'token-exchange';
+    if (host === 'iamcredentials.googleapis.com') stage = 'service-account-impersonation';
+  } catch { /* A non-HTTP failure has no endpoint. */ }
+  const providerError = response?.data?.error;
+  const code = typeof providerError === 'string' ? providerError
+    : (providerError as { status?: unknown } | null)?.status;
+  const allowedCodes = ['invalid_target', 'invalid_grant', 'invalid_request', 'unauthorized_client', 'invalid_scope', 'PERMISSION_DENIED', 'NOT_FOUND', 'UNAUTHENTICATED', 'INVALID_ARGUMENT'];
+  const description = typeof response?.data?.error_description === 'string' ? response.data.error_description : '';
+  let reason: CredentialDiagnostic['reason'] = 'unclassified';
+  if (/rejected by the attribute condition/i.test(description)) reason = 'attribute-condition-rejected';
+  else if (code === 'invalid_target') reason = 'provider-target-invalid';
+  else if (/issuer.*(?:does not match|mismatch)|(?:does not match|mismatch).*issuer/i.test(description)) reason = 'issuer-mismatch';
+  return {
+    stage,
+    ...(typeof response?.status === 'number' && Number.isInteger(response.status) && response.status >= 100 && response.status <= 599 ? { status: response.status } : {}),
+    code: typeof code === 'string' && allowedCodes.includes(code) ? code : 'unknown',
+    reason,
+  };
+}
+
 export function keylessCredential(
   env: Record<string, string | undefined> = process.env,
   dependencies: {
@@ -11,6 +46,7 @@ export function keylessCredential(
       getAccessToken: () => Promise<{ token?: string | null }>;
     };
     getSubjectToken: typeof getVercelOidcToken;
+    reportFailure?: (diagnostic: CredentialDiagnostic) => void;
   } = {
     createClient: (options) => new IdentityPoolClient(options),
     getSubjectToken: getVercelOidcToken,
@@ -35,7 +71,15 @@ export function keylessCredential(
   });
   return {
     async getAccessToken() {
-      const { token } = await client.getAccessToken();
+      let token: string | null | undefined;
+      try {
+        ({ token } = await client.getAccessToken());
+      } catch (error) {
+        const diagnostic = credentialDiagnostic(error);
+        if (dependencies.reportFailure) dependencies.reportFailure(diagnostic);
+        else console.error('TTG Google credential exchange failed', diagnostic);
+        throw new AuthError(503, 'The account service could not connect to Google. Please try again later.', 'account-service-credentials');
+      }
       const expires = Math.floor(((client.credentials.expiry_date ?? 0) - Date.now()) / 1000);
       if (!token || !Number.isFinite(expires) || expires <= 0) throw new AuthError(503, 'The account service could not obtain credentials.');
       return { access_token: token, expires_in: expires };

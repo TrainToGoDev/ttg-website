@@ -4,7 +4,7 @@ import type { Auth, DecodedIdToken } from 'firebase-admin/auth';
 import { AuthError, authErrorResponse, endSession, enrollTrainer, establishSession, requireOrigin, requireSessionIdentity, sessionDuration } from '../src/server/firebase-auth-core.ts';
 import { accountAccess } from '../src/server/account-access.ts';
 import { safeReturnPath } from '../src/client/auth-path.ts';
-import { clearServerSession } from '../src/client/account-session.ts';
+import { clearServerSession, exchangeServerSession } from '../src/client/account-session.ts';
 
 const env = { APP_ORIGIN: 'https://ttg.example', NODE_ENV: 'production' };
 const now = 1800000000000;
@@ -48,7 +48,7 @@ test('requires valid non-revoked cookie and verified email', async () => {
   const { provider, calls } = fakeAuth();
   assert.deepEqual(await requireSessionIdentity(request('GET'), provider), { id: 'firebase-user', email: 'parent@example.com' });
   assert.deepEqual(calls, ['verify-cookie']);
-  const invalid = fakeAuth({ verifySessionCookie: async () => { throw new Error('revoked'); } });
+  const invalid = fakeAuth({ verifySessionCookie: async () => { throw Object.assign(new Error('revoked'), { code: 'auth/session-cookie-revoked' }); } });
   await assert.rejects(requireSessionIdentity(request('GET'), invalid.provider), { status: 401 });
   const unverified = fakeAuth(); unverified.token.email_verified = false;
   await assert.rejects(requireSessionIdentity(request('GET'), unverified.provider), { status: 403 });
@@ -66,7 +66,7 @@ test('rejects cross-origin, missing origin, mismatched host and missing producti
 });
 
 test('refuses expired, unverified, stale and future ID tokens without creating a session', async () => {
-  const invalid = fakeAuth({ verifyIdToken: async () => { throw new Error('expired'); } });
+  const invalid = fakeAuth({ verifyIdToken: async () => { throw Object.assign(new Error('expired'), { code: 'auth/id-token-expired' }); } });
   await assert.rejects(establishSession(request(), invalid.provider, env, now), { status: 401 });
   for (const age of [301, -61]) {
     const candidate = fakeAuth(); candidate.token.auth_time = now / 1000 - age;
@@ -176,4 +176,50 @@ test('trainer enrollment accepts an empty HTTP request stream without accepting 
   const response = await enrollTrainer(empty, candidate.provider, env);
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { trainer: true });
+});
+
+
+test('account provider failures are service errors rather than expired sign-ins', async () => {
+  for (const code of ['auth/invalid-credential', 'app/invalid-credential', 'auth/insufficient-permission', 'auth/internal-error', 'ETIMEDOUT']) {
+    const failure = Object.assign(new Error('private-provider-detail'), { code });
+    const candidate = fakeAuth({
+      verifyIdToken: async () => { throw failure; },
+      verifySessionCookie: async () => { throw failure; },
+    });
+    for (const action of [
+      () => establishSession(request(), candidate.provider, env, now),
+      () => requireSessionIdentity(request('GET'), candidate.provider),
+    ]) {
+      try { await action(); assert.fail('Provider failure must reject the request'); }
+      catch (error) {
+        const response = authErrorResponse(error);
+        assert.equal(response.status, 503);
+        assert.doesNotMatch(await response.text(), /expired|private-provider-detail/);
+      }
+    }
+  }
+});
+
+test('invalid tokens require a new sign-in while disabled accounts remain denied', async () => {
+  for (const [code, status] of [['auth/id-token-expired', 401], ['auth/id-token-revoked', 401], ['auth/argument-error', 401], ['auth/user-disabled', 403]]) {
+    const candidate = fakeAuth({ verifyIdToken: async () => { throw Object.assign(new Error('private-detail'), { code }); } });
+    await assert.rejects(establishSession(request(), candidate.provider, env, now), { status });
+  }
+});
+
+
+test('expired session exchange restores sign-in while service failures preserve the Firebase account', async () => {
+  let resets = 0;
+  const recover = async () => { resets++; };
+  await exchangeServerSession('signed-token', recover, async () => Response.json({ identity: { id: 'user' } }));
+  assert.equal(resets, 0);
+  await assert.rejects(exchangeServerSession('signed-token', recover, async () =>
+    Response.json({ error: { message: 'Server unavailable.' } }, { status: 503 })), /Server unavailable/);
+  assert.equal(resets, 0);
+  await assert.rejects(exchangeServerSession('signed-token', recover, async (url, options) => {
+    assert.equal(url, '/api/auth/session/');
+    assert.equal(JSON.parse(String(options?.body)).idToken, 'signed-token');
+    return Response.json({ error: { message: 'Sign in again.' } }, { status: 401 });
+  }), /Sign in again/);
+  assert.equal(resets, 1);
 });

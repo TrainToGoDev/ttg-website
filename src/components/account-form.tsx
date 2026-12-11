@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { createUserWithEmailAndPassword, inMemoryPersistence, onAuthStateChanged, sendEmailVerification, sendPasswordResetEmail, setPersistence, signInWithEmailAndPassword, signOut, type User } from 'firebase/auth';
 import { clientAuth, localAccounts } from '@/client/firebase-auth';
 import { safeReturnPath } from '@/client/auth-path';
-import { clearServerSession } from '@/client/account-session';
+import { clearServerSession, exchangeServerSession } from '@/client/account-session';
 import { SiteShell } from './site-shell';
 import styles from './live-portal.module.css';
 
@@ -26,6 +26,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [reauthEmail, setReauthEmail] = useState('');
   const [returnPath, setReturnPath] = useState<string | null>(null);
 
   useEffect(() => {
@@ -40,19 +41,19 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
     setUser(clientAuth().currentUser);
     if (!account.emailVerified) { setNotice('Verify your email, then choose Check verification.'); return; }
     const idToken = await account.getIdToken(true);
-    const response = await fetch('/api/auth/session', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken }), cache: 'no-store',
+    await exchangeServerSession(idToken, async () => {
+      setReauthEmail(account.email ?? '');
+      try { await signOut(clientAuth()); }
+      finally { setUser(null); setNotice(''); }
     });
-    const result = await response.json().catch(() => null);
-    if (!response.ok) throw new Error(result?.error?.message ?? 'Your account session could not be saved. Try again.');
     if (accountType === 'trainer') {
-      const enrollment = await fetch('/api/auth/trainer', { method: 'POST', cache: 'no-store' });
+      const enrollment = await fetch('/api/auth/trainer/', { method: 'POST', cache: 'no-store' });
       const enrolled = await enrollment.json().catch(() => null);
       if (!enrollment.ok) throw new Error(enrolled?.error?.message ?? 'Trainer access could not be saved. Try again.');
     }
     let destination = returnPath;
     if (!destination) {
-      const sessionResponse = await fetch('/api/auth/session', { cache: 'no-store' });
+      const sessionResponse = await fetch('/api/auth/session/', { cache: 'no-store' });
       const session = await sessionResponse.json().catch(() => null);
       if (!sessionResponse.ok) throw new Error(session?.error?.message ?? 'Your account access could not be checked. Try again.');
       destination = session.trainer ? '/trainer/' : '/family/';
@@ -93,7 +94,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
     try {
       if (action === 'signout') {
         try { await clearServerSession(); }
-        finally { await signOut(clientAuth()); setNotice(''); }
+        finally { await signOut(clientAuth()); setNotice(''); setReauthEmail(''); }
       }
       else if (action === 'resend') {
         await sendEmailVerification(user);
@@ -121,7 +122,7 @@ export function AccountForm({ reset = false }: { reset?: boolean }) {
       {!reset && <label>Account type<select value={accountType} disabled={busy} onChange={(event) => setAccountType(event.target.value)}>
         <option value="parent">Parent</option><option value="trainer">Trainer</option>
       </select></label>}
-      <label>Email<input name="email" type="email" autoComplete="email" required maxLength={254} disabled={busy} /></label>
+      <label>Email<input name="email" type="email" autoComplete="email" defaultValue={reauthEmail} required maxLength={254} disabled={busy} /></label>
       {!reset && <label>Password<input name="password" type="password" autoComplete={register ? 'new-password' : 'current-password'} required minLength={register ? 8 : undefined} disabled={busy} /></label>}
       <button className={styles.primary} disabled={busy}>{busy ? 'Working…' : reset ? 'Send reset link' : register ? 'Create account' : 'Sign in'}</button>
       {!reset && <button type="button" disabled={busy} className={styles.textButton} onClick={() => { setRegister(!register); setError(''); setNotice(''); }}>{register ? 'Already have an account? Sign in' : 'Create an adult account'}</button>}
